@@ -1,0 +1,97 @@
+.intro { position: relative }
+.intro::after { content: ""; display: block; height: 100svh }
+#about { position: absolute; top: 100svh }
+.stage {
+  position: sticky; top: 0; min-height: 100svh;
+  display: grid; grid-template-columns: 100%; place-items: center; isolation: isolate; overflow: clip;
+  background: radial-gradient(ellipse at center, #14251c66, transparent 68%);
+}
+.stage > * { grid-area: 1 / 1 }
+.welcome {
+  width: 100%; height: 100svh; align-self: start; position: relative; z-index: 2;
+  display: grid; place-items: center; text-align: center;
+  pointer-events: none;
+}
+.welcome h1 { font-size: min(14vw, 24svh, 14rem); line-height: 1.08; margin-top: -.16em; position: relative }
+.welcome span {
+  display: block; margin-bottom: .22em; font-size: clamp(1.45rem, min(3.6vw,6svh), 3.75rem);
+  letter-spacing: -.035em; color: var(--mint);
+}
+.welcome em {
+  display: block; font-style: normal; padding: 0 .12em .24em; margin: 0 -.12em -.24em;
+  color: transparent; background-clip: text;
+  background-image: linear-gradient(108deg, var(--linen) 38%, #a4d6b7 46%, white 50%, #c7f5d6 54%, var(--linen) 62%);
+  background-size: 360% 100%; background-position: 100% 50%;
+  animation: gleam 10s cubic-bezier(.5,.05,.44,.98) -5s infinite;
+}
+@keyframes gleam {
+  0%, 76% { background-position: 100% 50% }
+  99.99%, 100% { background-position: 0% 50% }
+}
+.trail { width: min(108vw, 211svh, 111rem); height: auto; position: absolute; fill: var(--mint) }
+.lower { rotate: 180deg }
+.spark { transform-origin: 0 0; animation: twinkle 3.7s ease-in-out infinite }
+.lower .spark { animation-delay: -2.2s }
+.spark.small { animation-duration: 2.55s; animation-delay: -1.45s }
+@keyframes twinkle {
+  0%, 100% { transform: scale(.78); opacity: .65 }
+  55% { transform: scale(1.26); opacity: 1 }
+}
+.down {
+  position: absolute; top: calc(95svh - 48px); width: 48px; height: 48px;
+  display: grid; place-items: center; color: var(--mint); z-index: 4;
+}
+.down svg { width: 33px; rotate: 90deg; transition: translate .25s ease, opacity .18s }
+.down:hover svg { translate: 0 4px }
+.duck {
+  position: absolute; bottom: 3.4svh; left: 0; width: clamp(3.5rem, 6.25vw, 6.25rem);
+  animation: arrive .75s .1s ease-out both;
+  pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+@keyframes arrive { from { opacity: 0 } to { opacity: 1 } }
+.duck img { width: 100%; height: auto; transform-origin: 50% 92%; filter: brightness(1.12); user-select: none }
+.duck::before {
+  content: ""; position: absolute; width: 92%; height: 16%; left: 4%; bottom: -1%;
+  background: radial-gradient(ellipse, #000c, transparent 70%); transform: scale(var(--shadow,1));
+}
+.feathers { position: fixed; inset: 0; pointer-events: none; z-index: 6; overflow: hidden }
+.feathers svg { position: absolute; top: 0; left: 0 }
+.about {
+  width: min(83vw, 76rem); display: grid; align-items: center; grid-template-columns: 1.08fr 1fr;
+  gap: 4vw; position: relative; z-index: 1; opacity: 0; margin-block: 3svh;
+}
+.about h2 { font-size: min(5.9vw, 10svh, 6rem) }
+.copy p {
+  margin-top: 1.06em; font-size: clamp(1.06rem, min(1.58vw, 3svh), 1.48rem);
+  line-height: 1.43; max-width: 47ch; color: #d1dcd4; text-wrap: pretty;
+}
+.portrait { width: 100%; height: min(82svh, 53vw, 52rem); object-fit: contain }
+@media (max-aspect-ratio: 4/5), (max-width: 640px) {
+  .trail { width: 128vw }
+  .welcome h1 { font-size: 16.5vw }
+  .welcome span { margin-bottom: .5em }
+  .about { grid-template-columns: 1fr; gap: 1.5svh; width: 86vw; text-align: center; padding-bottom: 5svh }
+  .about h2 { font-size: min(11.2vw, 7svh) }
+  .copy p { margin: .8em auto 0; max-width: 46ch; font-size: clamp(1rem, min(4.3vw,2.1svh),1.35rem); line-height: 1.33 }
+  .portrait { height: min(35svh, 76vw) }
+  .down { top: calc(98.7svh - 48px) }
+  .down svg { width: 27px }
+  .duck { bottom: 5.5svh }
+}
+@media (max-height: 580px) and (min-width: 641px) {
+  .copy p { margin-top: .65rem; font-size: 1rem; line-height: 1.2 }
+  .about { width: 91vw; gap: 2vw; grid-template-columns: 1.28fr 1fr }
+  .down { top: calc(100svh - 48px) }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .about { gap: 1svh; padding-bottom: 7svh }
+  .portrait { height: min(34svh, 68vw) }
+  .copy p { margin-top: .66em; line-height: 1.26 }
+}
+@media (forced-colors: active) { .welcome em { color: CanvasText } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro::after { display: none }
+  .stage { position: relative; grid-template-rows: 100svh auto }
+  .stage .about { grid-row: 2; opacity: 1; margin: 2rem auto }
+}

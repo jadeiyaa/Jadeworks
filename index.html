@@ -1,279 +1,161 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Jadeworks — visual effects and modelling by @johnmasterxx. Explore creations and commission information.">
-<title>Jadeworks | Portfolio | @johnmasterxx</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Josefin+Sans:wght@400;500;600&display=swap">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f0c">
+  <meta name="description" content="john’s visual effects, models and builds in roblox studio and blender.">
+  <title>jadeworks</title>
+  <link rel="icon" href="assets/duck/turn1.webp">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="artwork.js"></script>
+  <script defer src="mallard.js"></script>
+  <script defer src="landing.js"></script>
+  <script defer src="turntable.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="contact.js"></script>
 </head>
 <body>
-<div id="jade-grove" aria-label="Jadeworks playful gallery">
-<header><button class="brand" data-view="work">jadeworks</button><nav aria-label="Main navigation"><button data-view="work" aria-pressed="true">Work</button><button data-view="commission" aria-pressed="false">Commissions</button></nav><span class="handle"><span>@johnmasterxx</span><img src="Commission-Info/PFP.png" alt="John’s profile picture" draggable="false"></span></header>
-<section class="work-view"><div class="browse"><div class="heading"><div><h1>Visual Effects</h1></div></div><div class="category-bar" aria-label="Portfolio categories"><button data-category="VFX" aria-pressed="true">VFX <span>17</span></button><button data-category="Models" aria-pressed="false">Models</button><span class="tab-line" aria-hidden="true"></span></div>
-<div class="gallery" role="region" aria-label="3D portfolio gallery"><p class="first-scroll-hint">mouse scroll or hold click + swipe to see through galleries!</p><div class="ring"></div><div class="empty" hidden><span class="sprout" aria-hidden="true">✳</span><h2>Still growing.</h2><p>Modelling creations are coming soon :)</p></div></div>
-<div class="carousel-dots" role="img" aria-label="Creation position"></div><div class="gallery-bottom"><div class="active-title" aria-live="polite"><p class="eyebrow"><span class="current-category">VFX</span> / <span class="count">03 — 17</span></p><h2 class="project-name">Y</h2></div><button class="open-project">look closer</button><div class="arrows"><button class="previous" aria-label="Previous creation">←</button><button class="next" aria-label="Next creation">→</button></div></div></div>
-<section class="detail" hidden aria-label="Creation preview"><div class="detail-top"><button class="back">back</button><div class="media-tabs"><button data-media="image" aria-pressed="true">Image</button><button data-media="video" aria-pressed="false">Video preview</button></div></div><div class="media-space"><div class="media-frame"><div class="still-layer"><img class="detail-image" alt=""><div class="watermarks" aria-hidden="true"></div></div><div class="video-layer" hidden><p class="coming-video">coming soon</p><video class="actual-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline hidden></video></div></div></div><div class="detail-caption"><h2></h2><p class="media-note">VFX · Image preview</p></div></section></section>
-<section class="commission-view" hidden><div class="heading"><div><h1>commission info</h1></div></div><div class="grove-layout"><div class="tree-stage" aria-label="Commission tree navigation"><div class="tree-sway"><canvas class="climbing-vine" aria-hidden="true"></canvas>
-<nav class="tree-nav" aria-label="Commission information"><button data-info="Pricing" style="--x:50%;--y:12%">Pricing</button><button data-info="Terms of Service" style="--x:23%;--y:36%">Terms of Service</button><button data-info="Timing" style="--x:78%;--y:43%">Timing</button><button data-info="Refunds" style="--x:22%;--y:66%">Refunds</button><button data-info="About Me" style="--x:76%;--y:75%">About Me</button></nav></div></div><article class="info-content" hidden><h2></h2><div class="info-body"></div></article></div></section>
-</div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="star" d="M0-14C.85-3.1 2.2-1 10 0 2.2 1 .85 3.1 0 14-.85 3.1-2.2 1-10 0-2.2-1-.85-3.1 0-14Z"/>
+      <linearGradient id="tail" x2="1">
+        <stop stop-color="#b2dfbf" stop-opacity="0"/>
+        <stop offset=".44" stop-color="#b2dfbf" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#b2dfbf" stop-opacity="0"/>
+      </linearGradient>
+      <g id="arc" fill="none" stroke="url(#tail)" stroke-width=".95">
+        <path d="M-20 414C112 162 448 60 776 74"/>
+        <path opacity=".52" d="M-23 394C106 175 431 47 722 59"/>
+        <path opacity=".25" d="M-25 370C124 143 415 45 670 46"/>
+      </g>
+      <path id="arrow" d="M1 9H30M22 1L30 9 22 17" stroke="currentColor" stroke-width="1.25" fill="none"/>
+      <path id="link" d="M3 13L13 3M3 3H13V13" stroke="currentColor" stroke-width="1.25" fill="none"/>
+    </defs>
+  </svg>
+  <main>
+    <section class="intro" aria-label="introduction">
+      <div id="about"></div>
+      <div class="stage">
+        <div class="welcome">
+          <svg class="trail" aria-hidden="true" viewBox="0 0 1200 600">
+            <use href="#arc"/>
+            <g transform="translate(223 186)"><use class="spark" href="#star"/></g>
+            <g transform="translate(250 166) scale(.46)"><use class="spark small" href="#star"/></g>
+            <circle cx="382" cy="111" r="1.9" opacity=".78"/>
+          </svg>
+          <svg class="trail lower" aria-hidden="true" viewBox="0 0 1200 600">
+            <use href="#arc"/>
+            <g transform="translate(223 186)"><use class="spark" href="#star"/></g>
+            <g transform="translate(250 166) scale(.46)"><use class="spark small" href="#star"/></g>
+            <circle cx="382" cy="111" r="1.9" opacity=".78"/>
+          </svg>
+          <h1><span>welcome to</span> <em>jadeworks</em></h1>
+          <button type="button" class="duck" aria-label="make the duck jump" hidden>
+            <img src="assets/duck/turn1.webp" alt="" width="240" height="180" draggable="false">
+          </button>
+        </div>
+        <div class="about">
+          <div class="copy">
+            <h2>hi, im john!</h2>
+            <p>i'm a 19 year old uruguayan/american college student. im currently studying biology and psychology and aspire to get into medical school after my undergrad studies.</p>
+            <p>on the side, i like biking, beaching, cooking, researching, and making stuff on roblox studio and blender!</p>
+            <p>i've been on the roblox platform for 10 years, with several years of experience in a variety of fields, including vfx, modeling, and building.</p>
+          </div>
+          <img class="portrait" src="assets/john.webp" alt="john’s roblox avatar in a green cap and plaid shirt, arms crossed" width="1600" height="2160">
+        </div>
+        <a class="down" href="#about" aria-label="meet john">
+          <svg viewBox="0 0 32 18" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
 
-<style>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">my stuff!</h2>
+      <section class="gallery" aria-labelledby="vfx"><h3 id="vfx">vfx</h3></section>
+      <section class="gallery" aria-labelledby="modeling"><h3 id="modeling">modeling</h3></section>
+    </section>
+    <template id="wheel">
+      <div class="carousel"></div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <h4></h4>
+        <div class="controls">
+          <button type="button" class="prev"><svg aria-hidden="true" viewBox="0 0 32 18"><use href="#arrow"/></svg></button>
+          <span class="counter"></span>
+          <button type="button" class="next"><svg aria-hidden="true" viewBox="0 0 32 18"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </template>
+    <dialog aria-labelledby="art-title">
+      <header>
+        <h3 id="art-title"></h3>
+        <button type="button" aria-label="close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </header>
+      <img class="detail" alt="" draggable="false">
+      <div class="rotation"></div>
+      <video controls hidden playsinline></video>
+      <button type="button" class="watch" hidden>watch video</button>
+    </dialog>
 
-#jade-grove{--jo-bg:light-dark(#f0f3ee,#090f0c);--jo-ink:light-dark(#192d23,#e7efe9);--jo-muted:light-dark(#56685d,#9cad9f);--jo-line:light-dark(#ccd7ce,#263b2e);--jo-accent:light-dark(#2b6545,#b2dfbf);background:var(--jo-bg);color:var(--jo-ink);font-family:'Josefin Sans','Trebuchet MS',sans-serif;padding:0 36px;position:relative;overflow:hidden}#jade-grove *{box-sizing:border-box}#jade-grove [hidden]{display:none!important}#jade-grove button{font:inherit;color:inherit}#jade-grove header{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--jo-line)}#jade-grove .brand{font:28px 'Fraunces',Georgia,serif;letter-spacing:-1.2px;border:0;padding:0;background:none}#jade-grove .brand span{font:11px Arial;vertical-align:super;margin-left:3px}#jade-grove nav{display:flex;gap:6px}#jade-grove header nav button{border:0;background:none;padding:11px 17px;border-radius:30px;font-size:13px;color:var(--jo-muted)}#jade-grove header nav button[aria-pressed=true]{background:var(--jo-ink);color:var(--jo-bg)}#jade-grove .handle{font-size:12px;color:var(--jo-muted)}#jade-grove .heading{display:flex;justify-content:space-between;align-items:end;padding:34px 0 28px;gap:20px}#jade-grove .eyebrow{font-size:10px;letter-spacing:1.9px;color:var(--jo-accent);margin:0 0 12px}#jade-grove h1{font:normal clamp(30px,4.8vw,48px)/1.1 'Fraunces',Georgia,serif;letter-spacing:-1.5px;margin:0}#jade-grove .byline{font-size:12px;line-height:1.6;color:var(--jo-muted);margin:0}#jade-grove .category-bar{display:flex;gap:24px;align-items:center;border-bottom:1px solid var(--jo-line)}#jade-grove .category-bar button{background:none;border:0;border-bottom:2px solid transparent;padding:13px 0;font-size:13px;color:var(--jo-muted)}#jade-grove .category-bar button[aria-pressed=true]{border-bottom-color:var(--jo-accent);color:var(--jo-ink)}#jade-grove .category-bar button span{font-size:10px;margin-left:5px;color:var(--jo-muted)}#jade-grove .collection{margin-left:auto;letter-spacing:1.8px;font-size:9px;color:var(--jo-muted)}#jade-grove .gallery{height:398px;position:relative;margin:0 -36px;overflow:hidden;touch-action:pan-y;user-select:none;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--jo-accent) 9%,transparent),transparent 70%)}#jade-grove .ring{position:absolute;inset:0;perspective:1100px}#jade-grove .creation{position:absolute;left:50%;top:38px;width:31%;max-width:292px;height:320px;padding:0;border:1px solid #53786060;border-radius:9px;overflow:hidden;background:#080d0a;transform-origin:center;will-change:transform,opacity;box-shadow:0 20px 38px #00000028}#jade-grove .creation img{width:100%;height:100%;object-fit:cover;pointer-events:none}#jade-grove .creation:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 60%,#031009c9)}#jade-grove .creation-label{position:absolute;bottom:18px;left:18px;z-index:1;font:22px 'Fraunces',Georgia,serif;color:#edf6ee}#jade-grove .watermarks{position:absolute;inset:-80px;pointer-events:none;overflow:hidden;z-index:10;opacity:.105;transform:rotate(-23deg);color:var(--jo-ink);font-size:17px;font-weight:500;letter-spacing:2px;line-height:86px;white-space:nowrap}#jade-grove .watermarks>div{width:max-content;animation:jo-watermark 32s linear infinite}#jade-grove .watermarks span{display:inline-block;padding-right:70px}#jade-grove .gallery-bottom{display:flex;align-items:center;gap:24px;border-top:1px solid var(--jo-line);padding:22px 0 0}#jade-grove h2{font:normal 29px 'Fraunces',Georgia,serif;letter-spacing:-.5px;margin:0}#jade-grove .active-title{min-width:140px}#jade-grove .open-project,#jade-grove .back{background:none;border:1px solid var(--jo-line);border-radius:30px;padding:12px 18px;font-size:12px}#jade-grove .open-project{margin-left:auto}#jade-grove .arrows{display:flex;gap:8px}#jade-grove .arrows button{width:44px;height:44px;border:1px solid var(--jo-line);border-radius:50%;background:none;transition:background 180ms,transform 180ms}#jade-grove .arrows button:active{transform:scale(.93)}#jade-grove .arrows button:hover{background:color-mix(in srgb,var(--jo-accent) 12%,transparent)}#jade-grove .gesture-hint{font-size:11px;color:var(--jo-muted);margin:20px 0 0}#jade-grove footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--jo-line);padding:20px 0;margin-top:28px;color:var(--jo-muted);font-size:11px}#jade-grove .empty{padding:110px 30px;text-align:center}#jade-grove .empty p:last-child{color:var(--jo-muted);font-size:14px}#jade-grove .commission-layout{display:grid;grid-template-columns:170px 1fr;gap:36px;min-height:510px}#jade-grove .commission-nav{display:flex;flex-direction:column;align-items:stretch;gap:5px}#jade-grove .commission-nav button{background:none;border:0;text-align:left;padding:13px 12px;color:var(--jo-muted);font-size:13px;border-radius:5px}#jade-grove .commission-nav button[aria-pressed=true]{background:color-mix(in srgb,var(--jo-accent) 13%,var(--jo-bg));color:var(--jo-ink)}#jade-grove .info-content{min-width:0;padding:8px 0 24px}#jade-grove .info-body{font-size:13px;line-height:1.75;color:var(--jo-muted);margin-top:20px}#jade-grove .info-body ul{padding-left:20px}#jade-grove .info-body li{margin-bottom:14px}#jade-grove .pricing-controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#jade-grove select{color:var(--jo-ink);background:var(--jo-bg);border:1px solid var(--jo-line);padding:10px;border-radius:5px;font-size:13px;max-width:100%}#jade-grove .tier{border-top:1px solid var(--jo-line);padding:18px 0}#jade-grove .tier-head{display:flex;justify-content:space-between;gap:16px;color:var(--jo-ink);font-size:16px}#jade-grove .tier p{margin:7px 0 0}#jade-grove .detail{padding:25px 0}#jade-grove .detail-art{position:relative;overflow:hidden;margin:20px 0;background:#080d0a;border-radius:8px}#jade-grove .detail-art img{width:100%;height:410px;object-fit:contain;display:block}#jade-grove .detail-art .watermarks{color:#d3e6d9}#jade-grove .detail p{font-size:12px;color:var(--jo-muted)}
-@keyframes jo-watermark{to{transform:translateX(-192px)}}
-@media(max-width:600px){#jade-grove{padding:0 18px}#jade-grove .handle,#jade-grove .byline,#jade-grove .collection{display:none}#jade-grove header{gap:8px}#jade-grove .brand{font-size:23px}#jade-grove header nav button{padding:12px 10px;font-size:12px}#jade-grove .heading{padding:28px 0}#jade-grove .category-bar{gap:24px}#jade-grove .gallery{margin:0 -18px;height:348px}#jade-grove .creation{width:57%;height:278px;top:34px}#jade-grove .gallery-bottom{gap:12px;flex-wrap:wrap}#jade-grove .active-title{min-width:110px;flex:1}#jade-grove .open-project{order:3;width:100%}#jade-grove .commission-layout{grid-template-columns:1fr;gap:20px}#jade-grove .commission-nav{flex-direction:row;flex-wrap:wrap}#jade-grove .commission-nav button{padding:12px}#jade-grove .detail-art img{height:300px}#jade-grove .gesture-hint{line-height:1.6}}
-@media(prefers-reduced-motion:reduce){#jade-grove *{animation:none!important;transition:none!important}}
-
-#jade-grove{padding-bottom:26px;font-family:'Josefin Sans','Trebuchet MS',sans-serif}#jade-grove h1,#jade-grove h2,#jade-grove .brand,#jade-grove .creation-label{font-family:'Fraunces',Georgia,serif}#jade-grove .brand{font-size:29px}#jade-grove header nav button,#jade-grove .open-project,#jade-grove .back,#jade-grove .arrows button{border-radius:7px 3px 8px 3px}#jade-grove .heading{padding:32px 0 25px}#jade-grove h1{font-size:clamp(29px,4.5vw,45px);letter-spacing:-1.6px}#jade-grove .title-star{display:inline-block;margin-left:14px;color:var(--jo-accent);font-size:27px;transform:rotate(-12deg)}#jade-grove .category-bar{position:relative;gap:28px}#jade-grove .category-bar button{border:0;font-size:15px;min-height:44px}#jade-grove .tab-line{position:absolute;left:0;bottom:-1px;height:2px;width:48px;background:var(--jo-accent);transition:transform 260ms cubic-bezier(.2,.8,.2,1),width 260ms}#jade-grove .gallery{height:414px}#jade-grove .creation{top:44px;height:320px;width:26%;max-width:250px;border:0;overflow:visible;background:none;box-shadow:none;perspective:1000px}#jade-grove .creation:after{display:none}#jade-grove .creation-inner{position:absolute;inset:0;background:#080e0b;border:1px solid #9cc6ad55;border-radius:7px 11px 5px 9px;overflow:hidden;box-shadow:0 15px 30px #00000030;transform:scale(1);transition:transform 280ms cubic-bezier(.18,.8,.2,1),box-shadow 280ms}#jade-grove .creation.focus-grow .creation-inner{transform:scale(var(--focus-grow,1.065)) translateY(-3px);box-shadow:0 19px 42px #00000050,0 0 0 1px #aac9b05e}#jade-grove .creation-inner:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 60%,#031009d9);pointer-events:none}#jade-grove .creation img{object-fit:cover}#jade-grove .creation-label{font-size:20px;z-index:12}#jade-grove .watermarks{inset:-90px;transform:rotate(-23deg);color:#e2f3e9;opacity:.13;font-family:'Josefin Sans',sans-serif;line-height:78px;font-size:15px;letter-spacing:1px}#jade-grove .watermarks>div{width:max-content;animation:grove-watermark 24s linear infinite}#jade-grove .watermarks .wm-row{display:flex}#jade-grove .watermarks span{width:180px;flex:0 0 180px;padding:0;display:block}#jade-grove .gallery-bottom{padding-top:22px}#jade-grove .open-project{font-size:14px;min-height:44px}#jade-grove .gesture-hint{font-size:12px}#jade-grove .empty{padding:80px 20px}#jade-grove .sprout{font-size:50px;color:var(--jo-accent);display:block;margin-bottom:22px}#jade-grove .detail-top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}#jade-grove .media-tabs{display:flex;gap:7px}#jade-grove .media-tabs button,#jade-grove .play-toggle{background:none;color:var(--jo-muted);border:1px solid var(--jo-line);padding:12px 15px;border-radius:5px;font-size:13px}#jade-grove .media-tabs button[aria-pressed=true]{background:var(--jo-ink);color:var(--jo-bg)}#jade-grove .media-space{display:flex;justify-content:center;align-items:flex-start;margin:26px 0 22px;min-height:300px}#jade-grove .media-frame{position:relative;overflow:hidden;background:#07100b;border:1px solid var(--jo-line);border-radius:8px;flex:none;max-width:100%;transform-origin:center}#jade-grove .still-layer,#jade-grove .video-layer{position:absolute;inset:0}#jade-grove .detail-image{width:100%;height:100%;object-fit:fill;display:block}#jade-grove .detail-caption{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}#jade-grove .detail-caption p{font-size:14px}#jade-grove .pretend-scene{position:absolute;inset:0;overflow:hidden;background:#07100b}#jade-grove .pretend-scene img{width:100%;height:100%;object-fit:cover;animation:grove-demo 8s ease-in-out infinite alternate;filter:saturate(1.12)}#jade-grove .video-label{position:absolute;top:18px;left:18px;color:#e0f5e8;font-size:10px;letter-spacing:2px;background:#09170ed9;padding:8px}#jade-grove .video-controls{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;display:flex;align-items:center;gap:12px;background:#07110deb;color:#d9ebdf;font-size:11px}#jade-grove .play-toggle{color:#d9ebdf;border-color:#476652;padding:8px;min-height:40px}#jade-grove .video-track{height:3px;background:#3c5445;flex:1}#jade-grove .video-track span{display:block;height:100%;background:#bee5c8;width:0}#jade-grove .grove-layout{display:grid;grid-template-columns:minmax(290px,.9fr) minmax(0,1fr);gap:30px;align-items:start}#jade-grove .tree-stage{height:450px;position:relative}#jade-grove .tree-sway{height:410px;position:relative;transform-origin:50% 96%;animation:grove-sway 7s ease-in-out infinite alternate}#jade-grove .tree-stage:hover .tree-sway,#jade-grove .tree-stage:focus-within .tree-sway{animation-play-state:paused}#jade-grove .tree-art{position:absolute;inset:0;color:var(--jo-accent);opacity:.55}#jade-grove .trunk{position:absolute;bottom:5%;left:49%;height:82%;width:18px;border-left:3px solid currentColor;border-radius:50%;transform:rotate(4deg)}#jade-grove .branch{position:absolute;left:50%;width:30%;height:72px;border-bottom:2px solid currentColor;border-radius:0 0 80% 0;transform-origin:left bottom}#jade-grove .b1{top:27%;transform:rotate(202deg);width:28%}#jade-grove .b2{top:30%;transform:rotate(-25deg);width:32%}#jade-grove .b3{top:53%;transform:rotate(195deg);width:29%}#jade-grove .b4{top:63%;transform:rotate(-20deg);width:29%}#jade-grove .leaf{position:absolute;width:20px;height:9px;border:1px solid currentColor;border-radius:100% 0 100% 0;background:color-mix(in srgb,var(--jo-accent) 15%,transparent)}#jade-grove .l1{left:43%;top:23%;transform:rotate(20deg)}#jade-grove .l2{left:59%;top:32%;transform:rotate(-25deg)}#jade-grove .l3{left:37%;top:57%;transform:rotate(35deg)}#jade-grove .l4{left:62%;top:69%;transform:rotate(-40deg)}#jade-grove .tree-ground{position:absolute;left:46%;bottom:0;font-size:30px}#jade-grove .tree-nav{display:block}#jade-grove .tree-nav button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:138px;min-height:64px;padding:12px 9px;border:1px solid var(--jo-line);background:var(--jo-bg);border-radius:16px 5px 18px 5px;font-family:'Fraunces',Georgia,serif;font-size:15px;box-shadow:0 4px 0 color-mix(in srgb,var(--jo-line) 45%,transparent);transition:background 180ms,border-color 180ms}#jade-grove .tree-nav button span{display:block;font:11px 'Josefin Sans',sans-serif;margin-top:6px;color:var(--jo-muted)}#jade-grove .tree-nav button:hover,#jade-grove .tree-nav button[aria-pressed=true]{background:color-mix(in srgb,var(--jo-accent) 12%,var(--jo-bg));border-color:var(--jo-accent)}#jade-grove .tree-hint{text-align:center;font-size:12px;color:var(--jo-muted)}#jade-grove .info-content{background:color-mix(in srgb,var(--jo-accent) 4%,var(--jo-bg));border:1px solid var(--jo-line);border-radius:5px 26px 6px 22px;padding:28px;min-height:250px;margin-top:22px;transform-origin:top left}#jade-grove .info-body{font-size:14px;line-height:1.65}#jade-grove .info-content h2{font-size:29px}#jade-grove select{font-family:inherit;font-size:14px}#jade-grove .tier-head{font-family:'Fraunces',Georgia,serif}#jade-grove .pricing-controls label{display:flex;flex-direction:column;gap:4px;flex:1}#jade-grove .tier{border-top:1px dashed var(--jo-line)}
-@keyframes grove-watermark{to{transform:translateX(-180px)}}@keyframes grove-sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}@keyframes grove-demo{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.17) translateX(1%)}}
-@media(max-width:650px){#jade-grove .grove-layout{grid-template-columns:1fr;gap:0}#jade-grove .tree-stage{max-width:420px;width:100%;margin:auto;height:400px}#jade-grove .tree-sway{height:365px}#jade-grove .tree-nav button{width:124px;font-size:13px}#jade-grove .info-content{margin-top:10px;padding:22px}#jade-grove .creation{width:43%;height:264px;top:42px}#jade-grove .gallery{height:360px}#jade-grove .title-star{font-size:22px;margin-left:9px}#jade-grove .media-space{min-height:180px}#jade-grove .video-controls{gap:7px;padding:6px 8px}#jade-grove .video-label{font-size:8px;letter-spacing:1px}#jade-grove .detail-top{gap:16px}#jade-grove .media-tabs{width:100%}#jade-grove .detail-caption{gap:4px}#jade-grove .detail-caption p{margin:8px 0}#jade-grove .brand{font-size:25px}#jade-grove .heading{padding:28px 0 24px}}
-@media(prefers-reduced-motion:reduce){#jade-grove *{animation:none!important;transition:none!important}}
-
-
-#jade-grove .heading{padding:36px 0 28px}#jade-grove .carousel-dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 19px;min-height:7px}#jade-grove .carousel-dots span{width:5px;height:5px;border-radius:50%;background:var(--jo-line);transition:background 160ms,transform 180ms}#jade-grove .carousel-dots span.active{background:var(--jo-accent);transform:scale(1.5)}#jade-grove .creation-inner{transition:transform 280ms cubic-bezier(.18,.8,.2,1),filter 180ms,box-shadow 280ms}#jade-grove .ring.is-settled .creation:not(.focus-grow) .creation-inner{filter:brightness(.78)}#jade-grove .grove-layout{display:block}#jade-grove .tree-stage{width:100%;max-width:none;height:195px;margin:0 0 12px}#jade-grove .tree-sway{height:180px;animation:none}#jade-grove .tree-art{opacity:.65;animation:none;transform-origin:50% 100%}#jade-grove .tree-stage:hover .tree-art,#jade-grove .tree-stage:focus-within .tree-art{animation-play-state:paused}#jade-grove .tree-art>*{display:none}#jade-grove .tree-art:before{content:'';position:absolute;left:50%;top:0;width:1px;height:64px;background:var(--jo-accent)}#jade-grove .tree-art:after{content:'';position:absolute;left:10%;right:10%;top:40px;height:25px;border:1px solid var(--jo-accent);border-bottom:0;border-radius:35px 35px 0 0}#jade-grove .tree-nav button{top:108px!important;left:var(--node)!important;min-height:51px;width:151px;border-radius:8px 18px 8px 18px;font-size:16px;box-shadow:0 3px 0 color-mix(in srgb,var(--jo-line) 45%,transparent)}#jade-grove .tree-nav button:before{content:'';position:absolute;left:50%;bottom:calc(100% + 1px);height:43px;width:1px;background:var(--jo-accent);opacity:.65}#jade-grove .tree-nav button:nth-child(1){--node:10%}#jade-grove .tree-nav button:nth-child(2){--node:30%}#jade-grove .tree-nav button:nth-child(3){--node:50%}#jade-grove .tree-nav button:nth-child(4){--node:70%}#jade-grove .tree-nav button:nth-child(5){--node:90%}#jade-grove .tree-hint{margin:0}#jade-grove .info-content{max-width:780px;margin:0 auto;padding:30px 34px}#jade-grove .info-content.pricing-page{max-width:none;border:0;background:none;padding:6px 0 20px;border-radius:0}#jade-grove .pricing-page>h2{text-align:center;font-size:35px}#jade-grove .price-switches{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:22px 0 18px}#jade-grove .segmented{position:relative;display:flex;background:color-mix(in srgb,var(--jo-accent) 7%,var(--jo-bg));border:1px solid var(--jo-line);padding:4px;border-radius:7px;isolation:isolate}#jade-grove .segmented button{border:0;background:none;padding:12px 24px;min-height:44px;font-family:inherit;color:var(--jo-muted);font-size:14px;z-index:1}#jade-grove .segmented button[aria-pressed=true]{color:var(--jo-bg)}#jade-grove .segment-thumb{position:absolute;top:4px;bottom:4px;left:4px;background:var(--jo-ink);border-radius:4px;transition:transform 260ms cubic-bezier(.18,1.3,.3,1),width 260ms cubic-bezier(.18,1.3,.3,1)}#jade-grove .process-note{text-align:center;margin:0 0 24px;min-height:24px}#jade-grove .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#jade-grove .plan{position:relative;border:1px solid var(--jo-line);border-radius:7px 20px 7px 20px;background:color-mix(in srgb,var(--jo-accent) 4%,var(--jo-bg));padding:26px 24px 20px;overflow:hidden}#jade-grove .plan-number{font-size:11px;letter-spacing:2px;color:var(--jo-accent)}#jade-grove .plan h3{font:25px 'Fraunces',Georgia,serif;color:var(--jo-ink);margin:12px 0 6px}#jade-grove .plan-sub{font-size:12px;margin:0 0 24px}#jade-grove .plan-price{font:35px 'Fraunces',Georgia,serif;color:var(--jo-ink);letter-spacing:-1.5px;white-space:nowrap}#jade-grove .plan-price small{font:11px 'Josefin Sans',sans-serif;margin-left:7px;letter-spacing:1px;color:var(--jo-muted)}#jade-grove .robux-price{font-size:12px;margin:8px 0 18px}#jade-grove .robux-price span{display:block;font-size:11px}#jade-grove .plan ul{border-top:1px solid var(--jo-line);padding:20px 0 0;list-style:none;min-height:132px;margin:0}#jade-grove .plan li{font-size:13px;margin:0 0 10px;padding-left:16px;position:relative}#jade-grove .plan li:before{content:'·';position:absolute;left:0;color:var(--jo-accent)}#jade-grove .plan-process{font-size:11px;display:block;padding-top:13px;border-top:1px solid var(--jo-line)}#jade-grove .payment-note{text-align:center;font-size:12px;line-height:1.65;margin:23px 0 0}#jade-grove .price-empty{grid-column:1/-1;text-align:center;padding:80px 20px;min-height:360px}#jade-grove .price-empty h3{font:30px 'Fraunces',Georgia,serif;color:var(--jo-ink)}
-@media(max-width:700px){#jade-grove .tree-stage{height:300px}#jade-grove .tree-sway{height:265px}#jade-grove .tree-nav button{width:42%;top:var(--mobile-y)!important;left:var(--mobile-x)!important;min-height:52px;font-size:14px}#jade-grove .tree-nav button:nth-child(1){--mobile-x:50%;--mobile-y:35px}#jade-grove .tree-nav button:nth-child(2){--mobile-x:24%;--mobile-y:122px}#jade-grove .tree-nav button:nth-child(3){--mobile-x:76%;--mobile-y:122px}#jade-grove .tree-nav button:nth-child(4){--mobile-x:24%;--mobile-y:209px}#jade-grove .tree-nav button:nth-child(5){--mobile-x:76%;--mobile-y:209px}#jade-grove .tree-art:before{height:208px;top:20px}#jade-grove .tree-art:after{left:24%;right:24%;top:85px;height:124px;border-radius:12px;border:1px solid var(--jo-accent)}#jade-grove .tree-nav button:before{display:none}#jade-grove .plans{grid-template-columns:1fr}#jade-grove .plan{padding:24px}#jade-grove .plan ul{min-height:0}#jade-grove .plan-sub{margin-bottom:15px}#jade-grove .info-content{padding:24px}#jade-grove .segmented button{padding:12px 16px}#jade-grove .price-switches{gap:12px}#jade-grove .category-bar{gap:25px}}
-#jade-grove{text-transform:lowercase}#jade-grove .info-body{text-transform:none}#jade-grove .back{text-transform:lowercase}#jade-grove .grove-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.8fr);gap:26px;align-items:start}#jade-grove .tree-stage{height:470px;margin:0;max-width:400px}#jade-grove .tree-sway{height:460px}#jade-grove .tree-art{display:none}#jade-grove .botanical-tree{position:absolute;inset:0;width:100%;height:100%;color:var(--jo-accent);opacity:.65;transform-origin:50% 94%;animation:leaf-sway 9s ease-in-out infinite alternate;overflow:visible}#jade-grove .botanical-tree .foliage{opacity:.35}#jade-grove .tree-stage:hover .botanical-tree,#jade-grove .tree-stage:focus-within .botanical-tree{animation-play-state:paused}#jade-grove .tree-nav button{left:var(--x)!important;top:var(--y)!important;width:44%;max-width:146px;min-height:53px;font-size:14px;padding:11px 7px;border-radius:17px 5px 18px 5px;box-shadow:0 3px 0 color-mix(in srgb,var(--jo-line) 45%,transparent)}#jade-grove .tree-nav button:before{display:none}#jade-grove .info-content{margin:12px 0 0;max-width:none;padding:27px;container-type:inline-size}#jade-grove .info-content.pricing-page{border:1px solid var(--jo-line);border-radius:6px 23px 6px 23px;padding:24px 20px;background:color-mix(in srgb,var(--jo-accent) 3%,var(--jo-bg))}#jade-grove .pricing-page>h2{text-align:left;font-size:30px}#jade-grove .price-switches{justify-content:flex-start;gap:12px;margin:18px 0}#jade-grove .segmented button{padding:10px 14px;font-size:13px}#jade-grove .segment-thumb{transition:transform 210ms cubic-bezier(.2,.7,.2,1),width 210ms cubic-bezier(.2,.7,.2,1)}#jade-grove .process-note{text-align:left;font-size:13px;margin-bottom:18px}#jade-grove .plans{gap:10px}#jade-grove .plan{padding:19px 14px 15px;border-radius:5px 15px 5px 15px}#jade-grove .plan h3{font-size:21px;margin-top:0}#jade-grove .plan-price{font-size:28px;letter-spacing:-1px}#jade-grove .plan-price small{font-size:10px;margin-left:4px}#jade-grove .plan-sub{min-height:35px;margin-bottom:13px}#jade-grove .plan ul{min-height:160px;padding-top:15px}#jade-grove .plan li{font-size:12px;line-height:1.55}#jade-grove .payment-note{text-align:left;font-size:12px}#jade-grove .scripting-note{margin:18px 0 0;padding:13px 0;border-top:1px solid var(--jo-line);font-size:13px;color:var(--jo-ink)}
-@keyframes leaf-sway{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
-@container(max-width:450px){#jade-grove .plans{grid-template-columns:1fr}#jade-grove .plan ul{min-height:0}#jade-grove .plan-sub{min-height:0}#jade-grove .plan-price{font-size:32px}}
-@media(max-width:700px){#jade-grove .grove-layout{grid-template-columns:1fr;gap:8px}#jade-grove .tree-stage{height:400px;margin:0 auto;width:100%}#jade-grove .tree-sway{height:400px}#jade-grove .info-content{padding:23px}#jade-grove .info-content.pricing-page{padding:22px 17px}#jade-grove .tree-nav button{font-size:14px}#jade-grove .tree-nav button:nth-child(n){left:var(--x)!important;top:var(--y)!important}}
-@media(prefers-reduced-motion:reduce){#jade-grove *{animation:none!important;transition:none!important}}
-
-#jade-grove button,#jade-grove select{text-transform:inherit}
-#jade-grove .creation-label,#jade-grove .project-name,#jade-grove .detail-caption h2{text-transform:none}
-#jade-grove.commission-active{padding-bottom:0}
-#jade-grove .commission-view>.heading{min-height:135px;display:flex;align-items:center}
-#jade-grove .grove-layout{align-items:start;min-height:490px}
-#jade-grove .tree-stage{align-self:end;height:460px;margin:0;width:100%}
-#jade-grove .tree-sway{height:100%}
-#jade-grove .botanical-tree{transform-origin:50% 100%}
-#jade-grove .info-content{margin-bottom:26px}
-#jade-grove .tree-nav button{box-shadow:none}
-#jade-grove .tree-nav button[data-info="Pricing"]{--x:50%;--y:12%}
-#jade-grove .tree-nav button.tree-invite{animation:tree-invite 800ms ease-in-out both}
-@keyframes tree-invite{0%,100%{background:var(--jo-bg);border-color:var(--jo-line)}50%{background:color-mix(in srgb,var(--jo-accent) 13%,var(--jo-bg));border-color:color-mix(in srgb,var(--jo-accent) 65%,var(--jo-line))}}
-@media(max-width:700px){#jade-grove .tree-stage{height:400px}#jade-grove .info-content{margin-bottom:24px}#jade-grove .commission-view>.heading{min-height:112px}}
-@media(prefers-reduced-motion:reduce){#jade-grove .tree-nav button.tree-invite{animation:none}}
-
-html{color-scheme:dark;background:#090f0c}body{margin:0;background:#090f0c}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #b2dfbf;outline-offset:4px}
-#jade-grove{max-width:1440px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}#jade-grove>header{flex-shrink:0}#jade-grove>.commission-view{flex:1;display:flex;flex-direction:column}#jade-grove .grove-layout{flex:1}#jade-grove .gallery{isolation:isolate}#jade-grove .work-view{padding-bottom:12px}
-/* The page fills the browser; gallery height is the space left after its controls. */
-html,body{min-height:100%;width:100%;overflow-x:clip}
-#jade-grove{box-sizing:border-box;width:100%;max-width:none;margin:0;min-height:100dvh;padding-bottom:24px;--page-header:clamp(60px,9dvh,80px)}
-#jade-grove>header{height:var(--page-header);min-height:var(--page-header)}
-#jade-grove:not(.commission-active):not(.detail-active){height:100dvh;min-height:560px}
-#jade-grove .work-view{flex:1;min-height:0;padding-bottom:0}
-#jade-grove .browse{height:100%;display:grid;grid-template-rows:auto auto minmax(140px,1fr) auto auto auto;min-height:0}
-#jade-grove .browse>.heading{padding:clamp(14px,3dvh,32px) 0 clamp(12px,2.5dvh,26px)}
-#jade-grove .gallery{height:auto;min-height:0}
-#jade-grove .creation{top:11%;height:78%;width:auto;aspect-ratio:25/32;max-width:44%}
-#jade-grove .carousel-dots{margin:5px 0 16px}
-#jade-grove .gallery-bottom{padding-top:clamp(12px,2dvh,22px)}
-#jade-grove .gesture-hint{margin-top:clamp(10px,2dvh,20px);margin-bottom:0}
-#jade-grove.commission-active{padding-bottom:0}
-#jade-grove .grove-layout{grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:clamp(24px,3vw,70px)}
-#jade-grove .tree-stage{max-width:600px;width:100%;height:clamp(420px,65dvh,900px);justify-self:start;align-self:end}
-#jade-grove .tree-sway{height:100%}
-#jade-grove .tree-nav button{max-width:none;min-height:clamp(53px,6dvh,85px);font-size:clamp(14px,1.05vw,21px)}
-#jade-grove .info-content{width:100%;min-width:0}
-#jade-grove.detail-active .work-view{flex:initial}
-@media(max-width:700px){
-#jade-grove .grove-layout{grid-template-columns:1fr;gap:8px}
-#jade-grove .tree-stage{height:400px;max-width:400px;justify-self:center}
-#jade-grove .tree-nav button{font-size:14px;min-height:53px}
-}
-@media(max-width:600px){
-#jade-grove .creation{max-width:57%;height:76%;top:12%}
-#jade-grove .browse>.heading{padding:18px 0}
-#jade-grove .gallery-bottom{gap:10px;padding-top:12px}
-#jade-grove .carousel-dots{margin-bottom:12px}
-#jade-grove .gesture-hint{font-size:11px;line-height:1.4}
-#jade-grove{padding-bottom:16px}
-#jade-grove.commission-active{padding-bottom:0}
-}
-#jade-grove.detail-active{height:100dvh;min-height:560px}
-#jade-grove.detail-active .work-view{flex:1;min-height:0}
-#jade-grove .detail{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:20px 0 0;min-height:0}
-#jade-grove .media-space{min-height:0;margin:20px 0;align-items:center}
-#jade-grove .detail-caption{display:block;text-align:center;padding:8px 0 0}
-#jade-grove .detail-caption p{margin:8px 0 0}
-#jade-grove .video-layer{display:grid;place-items:center}
-#jade-grove .coming-video{font:clamp(24px,3vw,44px) 'Fraunces',serif;color:var(--jo-muted)}
-#jade-grove .actual-video{width:100%;height:100%;object-fit:contain}
-#jade-grove .tree-nav button{transition:transform 200ms ease-out,background 180ms,border-color 180ms}
-#jade-grove .tree-nav button[aria-pressed=true]{transform:translate(-50%,-50%) scale(1.045)}
-@media(min-width:701px){
-#jade-grove>.commission-view{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,3vw,70px);min-height:0}
-#jade-grove .commission-view>.heading{grid-column:1;grid-row:1;min-height:110px;align-self:start}
-#jade-grove .grove-layout{display:contents}
-#jade-grove .tree-stage{grid-column:1;grid-row:2}
-#jade-grove .info-content{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:24px}
-}
-#jade-grove .first-scroll-hint{position:absolute;top:2%;left:10px;right:10px;text-align:center;font-size:12px;color:var(--jo-muted);z-index:40;pointer-events:none;margin:0;transition:opacity 450ms ease;}
-#jade-grove .first-scroll-hint.dismissed{opacity:0}
-#jade-grove .back,#jade-grove .media-tabs button,#jade-grove .open-project,#jade-grove .arrows button{transition:transform 160ms ease,background 180ms ease,border-color 180ms ease,color 180ms ease}
-#jade-grove .back:hover,#jade-grove .media-tabs button:hover,#jade-grove .open-project:hover,#jade-grove .arrows button:hover{transform:translateY(-2px);border-color:var(--jo-accent)}
-#jade-grove .back:active,#jade-grove .media-tabs button:active,#jade-grove .open-project:active,#jade-grove .arrows button:active{transform:translateY(0) scale(.97)}
-#jade-grove .scripting-note,#jade-grove .payment-note{padding-left:20px;list-style:disc}
-#jade-grove .info-body .scripting-note li,#jade-grove .info-body .payment-note li{margin-bottom:8px}
-#jade-grove.is-starting{pointer-events:none}
-@media(prefers-reduced-motion:reduce){#jade-grove .first-scroll-hint{transition:none}#jade-grove button{transition:none!important}}
-
-#jade-grove .handle{display:flex;align-items:center;gap:10px;white-space:nowrap}
-#jade-grove .handle img{width:34px;height:34px;object-fit:cover;border-radius:8px}
-#jade-grove img,#jade-grove video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
-#jade-grove .first-scroll-hint{top:auto;bottom:1%;font-size:11px}
-@media(max-width:600px){#jade-grove header{flex-wrap:wrap;height:auto;min-height:var(--page-header);padding:10px 0;gap:8px}#jade-grove .handle{display:flex;margin-left:auto;font-size:10px;gap:5px}#jade-grove .handle img{width:25px;height:25px}#jade-grove .first-scroll-hint{font-size:10px;left:8px;right:8px}}
-#jade-grove .browse{grid-template-rows:auto auto minmax(140px,1fr) auto auto}
-
-/* A fine dark edge keeps the faint watermarks legible on bright artwork. */
-#jade-grove .watermarks span{-webkit-text-stroke:.45px rgba(0,0,0,.65);paint-order:stroke fill;text-shadow:0 0 1px rgba(0,0,0,.35)}
-
-#jade-grove .watermarks>.watermark-tile{width:calc(100% + 180px);height:100%;background-image:var(--watermark-tile);background-size:180px 78px;background-repeat:repeat}
-#jade-grove .creation[inert] .watermark-tile{animation-play-state:paused}
-
-#jade-grove .notable-star{position:absolute;z-index:25;width:16px;height:16px;color:#8fa798;pointer-events:none;transition:top 280ms ease,bottom 280ms ease,left 280ms ease,right 280ms ease}
-#jade-grove .notable-star svg{display:block;width:100%;height:100%;animation:notable-breathe 3.8s ease-in-out infinite}
-#jade-grove .star-tl{top:0;left:0;transform:translate(-45%,-45%)}
-#jade-grove .star-tr{top:0;right:0;transform:translate(45%,-45%)}
-#jade-grove .star-bl{bottom:0;left:0;transform:translate(-45%,45%)}
-#jade-grove .star-br{bottom:0;right:0;transform:translate(45%,45%)}
-#jade-grove .creation.focus-grow .star-tl,#jade-grove .creation.focus-grow .star-tr{top:calc((1 - var(--focus-grow,1.065))*50% - 3px)}
-#jade-grove .creation.focus-grow .star-bl,#jade-grove .creation.focus-grow .star-br{bottom:calc((1 - var(--focus-grow,1.065))*50% + 3px)}
-#jade-grove .creation.focus-grow .star-tl,#jade-grove .creation.focus-grow .star-bl{left:calc((1 - var(--focus-grow,1.065))*50%)}
-#jade-grove .creation.focus-grow .star-tr,#jade-grove .creation.focus-grow .star-br{right:calc((1 - var(--focus-grow,1.065))*50%)}
-#jade-grove .creation[inert] .notable-star svg{animation-play-state:paused}
-@keyframes notable-breathe{0%,100%{transform:scale(.96)}50%{transform:scale(1.025)}}
-@media(prefers-reduced-motion:reduce){#jade-grove .notable-star svg{animation:none}#jade-grove .notable-star{transition:none}}
-
-/* Barely visible, green-tinted scenery shared by every page and preview. */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-color:#416b4e;background-image:url("pagebg.png");background-size:cover;background-position:center;background-repeat:no-repeat;background-blend-mode:luminosity;opacity:.045;transform:translateZ(0);will-change:transform;contain:strict}
-#jade-grove{background:transparent;z-index:1}
-
-/* Connected botanical navigation, animated together with its buttons. */
-#jade-grove .climbing-vine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#jade-grove .tree-sway{animation:none;transform:none;position:relative}
-#jade-grove .tree-nav button{left:var(--vine-x)!important;top:var(--vine-y)!important;width:42%;height:50px;min-height:50px;padding:6px;border-radius:6px 19px 6px 19px;animation:none!important;transform-origin:center;transition:background .25s,border-color .25s,box-shadow .25s}
-#jade-grove .tree-nav button:before{display:none}
-</style>
-<script src="scripts/model-turntable.js"></script>
-<script src="portfolio-media.js"></script>
-<script type="application/json" id="grove-data">{"info": {"Terms of Service": "\n                <ul>\n                    <li>By commissioning me, you agree that upon receiving a product, you will NOT redistribute, resell or claim of it as your own creation. If you plan to use a product by me in a public game published by yourself, attribution is not required but appreciated :)</li>\n                    <li>You may not request me to create any asset that breaks Roblox ToS or is commonly deemed inappropriate or NSFW. No exceptions!</li>\n                    <li>I\u2019m a human and can make mistakes. I enjoy what I do dearly and strive to create a quality product for you. If I don\u2019t meet your quality standards, don\u2019t be a dick about it. Click the \u201cRefunds\u201d button for more information about dissatisfaction with your commission.</li>\n                    <li>Upon sending of a final product, it will not be able to undergo large revisions or changes unless I deem it necessary for its quality.</li>\n                    <li>You MUST pay upfront in order for your asset to start being made. We can plan beforehand accordingly to ensure you are getting exactly what you want to receive (if you are looking for something specific).</li>\n                </ul>", "Timing": "\n                <p>Delivery should not take more than two weeks on my end for most projects, with most taking under a week. Larger, more expensive requests, however, could take much longer depending on its complexity and the amount of tweaks requested.</p>\n                <p>Please understand I am a human and am not always online working on digital assets. I\u2019m also a STEM college student, which can affect the speed of delivery at unexpected times. In the rare case a commission takes longer than expected, expect a prompt DM!</p>\n            ", "Refunds": "\n                <ul>\n                    <li>If for any reason I am not able to deliver your product within a clarified timeframe, whether it be an emergency or complication on my end, you may request a full refund and your unfinished commission, free of charge (if you wish).</li>\n                    <li>For bigger projects, if you wish to request a refund for an ongoing commission, you MUST do so BEFORE the asset(s) are at a considerably made state. If the asset is nearly done, full refunds are not possible.</li>\n                    <li>Full robux refunds will only give you 70% of your upfront payment.</li>\n                    <li><strong>You are 50% responsible for the commission.</strong> Ensure you are doing your best to tell me exactly what you need, if it is specific, to minimize refunds based on dissatisfaction of my output. It is your responsibility to check DMs frequently for progress updates, where you can in the moment request adjustments. Failure to respond to DMs for a LONG period of time may lead to cancelation of a commission without refund guarantees!</li>\n                </ul>\n            ", "About Me": "<ul>\n<li>I\u2019ve been using Roblox Studio for 10 years!</li>\n<li>I have 3 years of VFX experience, 8 years of Building experience, and 1 year of Modeling experience.</li>\n<li>For modeling, I use Blender as my primary program.</li>\n</ul>"}}</script>
-<script>(()=>{
-const root=document.getElementById('jade-grove'),data=JSON.parse(document.getElementById('grove-data').textContent),q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)],gallery=q('.gallery'),ring=q('.ring'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const collections=Object.fromEntries(Object.entries(window.PORTFOLIO_MEDIA).map(([k,items])=>[k,items.map(x=>({...x,img:x.image}))]));data.art=collections.VFX;const initialProject=Math.max(0,data.art.findIndex(item=>item.name.toLowerCase()==='niosha'));const positions={VFX:initialProject,Models:0,Misc:0};let N=data.art.length;const wrap=n=>(n%N+N)%N,design={snap:1,grow:1.065,watermark:true};let position=initialProject,target=position,velocity=0,frame=0,lastTime=0,selected=initialProject,category='VFX',view='work',drag=null,moved=false,growTimer,wheelSum=0,lastWheel=0,lastStep=0,categoryToken=0,mediaToken=0,mode='image',playing=true,videoTime=0;
-const motion=(el,keys,opts={})=>reduced.matches?Promise.resolve():el.animate(keys,{duration:230,easing:'cubic-bezier(.2,.8,.2,1)',...opts}).finished.catch(()=>{});
-// Rasterize once and share the tile: no animated grid of outlined text nodes.
-function makeWatermarkTile(){
- const canvas=document.createElement('canvas'),ratio=Math.min(devicePixelRatio||1,2);
- canvas.width=180*ratio;canvas.height=78*ratio;
- const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
- ctx.font='500 15px "Josefin Sans", sans-serif';ctx.textBaseline='middle';
- ctx.lineWidth=.45;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeText('@johnmasterxx',0,39);
- ctx.fillStyle='#e2f3e9';ctx.fillText('@johnmasterxx',0,39);
- root.style.setProperty('--watermark-tile','url("'+canvas.toDataURL()+'")');
-}
-function watermark(el){const stream=document.createElement('div');stream.className='watermark-tile';el.append(stream);}
-makeWatermarkTile();document.fonts.ready.then(makeWatermarkTile);
-let sway=0,swayLast=position;
-// Each card follows the same movement with a slightly different spring response.
-function elasticStep(dt,speed){
- let active=false;
- cards.forEach((card,i)=>{
-  const distance=Math.min(3.8,Math.abs(wrap(i-position+N/2)-N/2));
-  const state=card.elastic||(card.elastic={x:0,v:0});
-  if(reduced.matches){state.x=state.v=0;return;}
-  const goal=-Math.max(-42,Math.min(42,speed*(2.4+distance*1.8)));
-  const stiffness=190-distance*16;
-  state.v+=(stiffness*(goal-state.x)-24*state.v)*dt;
-  state.x+=state.v*dt;
-  if(Math.abs(state.x)<.025&&Math.abs(state.v)<.08&&Math.abs(goal)<.025){state.x=state.v=0;}
-  else active=true;
- });
- return active;
-}
-let cards=[];function buildCards(){sway=0;swayLast=position;qa('[data-category]').forEach(b=>{let count=b.querySelector('span');if(!count){count=document.createElement('span');b.append(' ',count);}count.textContent=collections[b.dataset.category].length;});ring.replaceChildren();cards=data.art.map((item,i)=>{const b=document.createElement('button');b.className='creation cursor-interaction';if(item.image==='Modelling-Photos/Car.png')b.dataset.turntable='car';b.setAttribute('aria-label',item.name+' — select creation');b.innerHTML='<span class="creation-inner"><img draggable="false" alt=""><span class="watermarks" aria-hidden="true"></span><span class="creation-label"></span></span>';b.querySelector('img').src=item.img;b.querySelector('img').alt=item.name+' VFX';b.querySelector('.creation-label').textContent=item.name;if(category==='VFX'&&['endozivite','niosha','pith','wishbone','asminthia'].includes(item.name.toLowerCase())){for(const corner of ['tl','tr','bl','br']){const star=document.createElement('span');star.className='notable-star star-'+corner;star.setAttribute('aria-hidden','true');star.innerHTML='<svg viewBox="0 0 32 32" focusable="false"><path fill="currentColor" d="M15.63,2.89 Q16.00,2.00 16.37,2.89 L19.33,10.01 Q19.70,10.90 20.66,10.98 L28.35,11.60 Q29.31,11.67 28.58,12.30 L22.72,17.32 Q21.99,17.95 22.22,18.88 L24.01,26.39 Q24.23,27.33 23.41,26.82 L16.82,22.80 Q16.00,22.30 15.18,22.80 L8.59,26.82 Q7.77,27.33 7.99,26.39 L9.78,18.88 Q10.01,17.95 9.28,17.32 L3.42,12.30 Q2.69,11.67 3.65,11.60 L11.34,10.98 Q12.30,10.90 12.67,10.01 Z"/></svg>';b.append(star);}b.setAttribute('aria-label',item.name+' — notable work — select creation');}watermark(b.querySelector('.watermarks'));b.addEventListener('click',()=>{if(moved)return;if(i===selected&&Math.abs(position-target)<.05)openDetail();else go(Math.round(target)+wrap(i-wrap(Math.round(target))+N/2)-N/2);});ring.append(b);return b;});q('.carousel-dots').replaceChildren(...data.art.map(()=>document.createElement('span')));applyDesign();}watermark(q('.still-layer .watermarks'));
-function clearGrow(){ring.classList.remove('is-settled');clearTimeout(growTimer);cards.forEach(c=>c.classList.remove('focus-grow'));}
-function queueGrow(){clearTimeout(growTimer);growTimer=setTimeout(()=>{if(!drag&&N>0&&view==='work'&&q('.detail').hidden){cards[selected].classList.add('focus-grow');ring.classList.add('is-settled');}},550);}
-function paint(){if(N){const live=wrap(Math.round(position));qa('.carousel-dots span').forEach((d,i)=>d.classList.toggle('active',i===live));q('.carousel-dots').setAttribute('aria-label','Creation '+(live+1)+' of '+N);}const w=gallery.clientWidth;cards.forEach((card,i)=>{const d=wrap(i-position+N/2)-N/2,a=Math.abs(d),visible=a<3.8;if(!visible){if(!card.inert){card.style.visibility='hidden';card.inert=true;}return;}const x=Math.sign(d)*(a<=1?a*.235:.235+(a-1)*.103)*w;const z=-a*70,scale=1-Math.min(a,4)*.105;card.style.transform=`translateX(-50%) translateX(${x+(card.elastic?.x||0)}px) translateZ(${z}px) rotateY(${-Math.sign(d)*Math.min(a,3)*17}deg) rotateZ(${(card.elastic?.x||0)/32}deg) translateY(${Math.abs(card.elastic?.x||0)*.10}px) scale(${scale})`;card.style.visibility=visible?'visible':'hidden';card.inert=!visible;card.style.opacity=String(a<3.1?1:Math.max(0,(3.8-a)/.7));card.style.zIndex=String(30-Math.round(a*5));card.setAttribute('aria-pressed',i===selected?'true':'false');});}
-function announce(){if(!N)return;selected=wrap(Math.round(target));q('.project-name').textContent=data.art[selected].name;q('.count').textContent=String(selected+1).padStart(2,'0')+' — '+N;q('.current-category').textContent=category;}
-let fastWheelUntil=0;function dismissScrollHint(){q('.first-scroll-hint').classList.add('dismissed');}
-function tick(time){const dt=Math.min((time-lastTime)/1000||.016,.025);lastTime=time;if(time<fastWheelUntil){position+=(target-position)*(1-Math.exp(-dt/0.022));velocity=0;}else{velocity+=(420*design.snap*(target-position)-28*Math.sqrt(design.snap)*velocity)*dt;position+=velocity*dt;}const elasticActive=elasticStep(dt,(position-swayLast)/dt);swayLast=position;paint();if(Math.abs(target-position)>.001||Math.abs(velocity)>.008||elasticActive){frame=requestAnimationFrame(tick);}else{position=target;velocity=0;sway=0;swayLast=position;frame=0;paint();if(!drag)queueGrow();}}
-function start(){if(reduced.matches){position=target;velocity=0;sway=0;swayLast=position;elasticStep(.016,0);paint();if(!drag)queueGrow();return;}if(!frame){lastTime=performance.now();frame=requestAnimationFrame(tick);}}
-function go(n){if(!N||switching)return;clearGrow();target=n;announce();start();}
-q('.previous').onclick=()=>go(Math.round(target)-1);q('.next').onclick=()=>go(Math.round(target)+1);
-let wheelIdle;let switching=false,wheelState={last:0,mag:0,sign:0,total:0,used:false,step:0,rising:0};
-q('.browse').addEventListener('wheel',e=>{if(!N||switching||e.ctrlKey||!q('.detail').hidden)return;e.preventDefault();e.stopPropagation();const raw=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(!raw)return;const units=e.deltaMode===1?raw/3.6:e.deltaMode===2?raw*2.5:raw/96;const delta=Math.max(-3,Math.min(3,units));const sign=Math.sign(delta);if(wheelState.sign&&sign!==wheelState.sign)target=position;wheelState.sign=sign;clearGrow();target+=delta;position+=(target-position)*.65;velocity=0;fastWheelUntil=performance.now()+350;announce();paint();start();if(Math.abs(delta)>.02)dismissScrollHint();clearTimeout(wheelIdle);wheelIdle=setTimeout(()=>{fastWheelUntil=performance.now()+200;go(Math.round(target));},100);},{passive:false});
-gallery.addEventListener('pointerdown',e=>{if(!N||switching||e.button!==0)return;clearTimeout(wheelIdle);clearGrow();moved=false;drag={x:e.clientX,base:position,id:e.pointerId};});
-gallery.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6){moved=true;gallery.setPointerCapture(e.pointerId);target=drag.base-dx/Math.max(95,gallery.clientWidth*.18);start();}});
-function release(){if(!drag)return;if(moved&&Math.abs(target-drag.base)>.4)dismissScrollHint();drag=null;go(Math.round(target));setTimeout(()=>{moved=false;},60);}gallery.addEventListener('pointerup',release);gallery.addEventListener('pointercancel',release);gallery.addEventListener('lostpointercapture',release);
-gallery.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();go(Math.round(target)+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1));}});
-function tabIndicator(){const b=q('[data-category][aria-pressed="true"]');q('.tab-line').style.width=b.offsetWidth+'px';q('.tab-line').style.transform='translateX('+b.offsetLeft+'px)';}
-qa('[data-category]').forEach(b=>b.onclick=async()=>{if(category===b.dataset.category&&!switching)return;const token=++categoryToken;clearTimeout(wheelIdle);clearGrow();positions[category]=Math.round(target);switching=true;cancelAnimationFrame(frame);frame=0;velocity=0;const next=b.dataset.category;qa('[data-category]').forEach(x=>x.setAttribute('aria-pressed',x===b));tabIndicator();const out=ring.hidden?q('.empty'):ring;out.getAnimations().forEach(a=>a.cancel());await motion(out,[{transform:'translateY(0)',opacity:1},{transform:'translateY(340px)',opacity:0}],{duration:270,easing:'cubic-bezier(.4,0,.7,1)'});if(token!==categoryToken)return;category=next;data.art=collections[category];N=data.art.length;position=target=positions[category]||0;selected=N?wrap(Math.round(target)):0;buildCards();tabIndicator();q('.browse h1').textContent={VFX:'Visual Effects',Models:'Modelling',Misc:'Miscellaneous'}[category];const empty=!N;ring.hidden=empty;q('.empty').hidden=!empty;q('.carousel-dots').hidden=empty;q('.gallery-bottom').hidden=empty;announce();paint();const incoming=empty?q('.empty'):ring;await motion(incoming,[{transform:'translateY(340px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:340,easing:'cubic-bezier(.16,.85,.25,1)'});if(token!==categoryToken)return;switching=false;wheelState.used=false;wheelState.last=0;if(N)queueGrow();});
-function mediaSize(m){const space=q('.media-space'),img=cards[selected].querySelector('img'),v=q('.actual-video');const ratio=m==='video'?(v.videoWidth/v.videoHeight||16/9):(img.naturalWidth/img.naturalHeight||.8);const h=Math.max(1,Math.min(space.clientHeight,space.clientWidth/ratio));return {w:h*ratio,h};}
-function setSize(m){const s=mediaSize(m);q('.media-frame').style.width=s.w+'px';q('.media-frame').style.height=s.h+'px';}
-function openDetail(){root.classList.add('detail-active');clearGrow();mode='image';mediaToken++;q('.browse').hidden=true;q('.detail').hidden=false;const img=q('.detail-image');img.src=data.art[selected].img;img.alt=data.art[selected].name;img.onload=()=>{if(mode==='image')setSize('image');};q('.detail-caption h2').textContent=data.art[selected].name;q('.still-layer').hidden=false;q('.video-layer').hidden=true;q('.still-layer').style.opacity='1';q('.video-layer').style.opacity='1';q('.media-note').textContent='image preview';qa('[data-media]').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',b.dataset.media==='image');});setSize('image');motion(q('.media-frame'),[{transform:'translateY(28px) scale(.88)'},{transform:'translateY(0) scale(1)'}],{duration:260});q('.back').focus();window.carTurntable?.open(data.art[selected]);}
-function closeDetail(){window.carTurntable?.close();q('.actual-video').pause();root.classList.remove('detail-active');mediaToken++;q('.detail').hidden=true;q('.browse').hidden=false;mode='image';motion(q('.browse'),[{transform:'translateY(-12px)'},{transform:'translateY(0)'}],{duration:190});queueGrow();q('.open-project').focus();}
-q('.open-project').onclick=openDetail;q('.back').onclick=closeDetail;root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('.detail').hidden)closeDetail();});
-qa('[data-media]').forEach(b=>b.onclick=async()=>{if(mode===b.dataset.media)return;const token=++mediaToken,next=b.dataset.media;qa('[data-media]').forEach(x=>x.disabled=true);const old=q(mode==='image'?'.still-layer':'.video-layer');await motion(old,[{opacity:1},{opacity:0}],{duration:110});if(token!==mediaToken)return;old.hidden=true;const box=q('.media-frame'),from={width:box.offsetWidth+'px',height:box.offsetHeight+'px'},sz=mediaSize(next);mode=next;box.style.width=sz.w+'px';box.style.height=sz.h+'px';await motion(box,[from,{width:sz.w+'px',height:sz.h+'px'}],{duration:250});if(token!==mediaToken)return;const fresh=q(mode==='image'?'.still-layer':'.video-layer');fresh.hidden=false;if(mode==='video'){const video=q('.actual-video'),source=data.art[selected].video;video.hidden=!source;q('.coming-video').hidden=!!source;if(source){video.src=source;video.onloadedmetadata=()=>setSize('video');}}else q('.actual-video').pause();q('.media-note').textContent=mode==='video'?'video preview':'image preview';qa('[data-media]').forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed',x.dataset.media===mode);});motion(fresh,[{opacity:0},{opacity:1}],{duration:120});});
-let treeIntroduced=false;const inviteTimers=[];
-function stopInvite(){inviteTimers.forEach(clearTimeout);inviteTimers.length=0;qa('.tree-nav button').forEach(b=>b.classList.remove('tree-invite'));}
-function inviteTree(){if(treeIntroduced)return;treeIntroduced=true;if(reduced.matches)return;qa('.tree-nav button').forEach((b,i)=>{inviteTimers.push(setTimeout(()=>b.classList.add('tree-invite'),350+i*600));inviteTimers.push(setTimeout(()=>b.classList.remove('tree-invite'),1150+i*600));});}
-q('.tree-nav').addEventListener('pointerdown',stopInvite);q('.tree-nav').addEventListener('keydown',stopInvite);
-qa('[data-view]').forEach(b=>b.onclick=()=>{if(view===b.dataset.view)return;view=b.dataset.view;const work=view==='work';if(!work)q('.actual-video').pause();root.classList.toggle('detail-active',work&&!q('.detail').hidden);root.classList.toggle('commission-active',!work);if(!work)inviteTree();else stopInvite();q('.work-view').hidden=!work;q('.commission-view').hidden=work;qa('header nav button').forEach(n=>n.setAttribute('aria-pressed',n.dataset.view===view));motion(q(work?'.work-view':'.commission-view'),[{transform:'translateY(18px) scale(.992)'},{transform:'translateY(0) scale(1)'}],{duration:280});});
-const tiers=[{name:'Simple',sub:'Small sparks, big character.',usd:['$2–15','$5–20'],robux:['500–3,000','1,300–5,200'],features:['Simple emits & small particles','Atmospheres','No modelling included']},{name:'Advanced',sub:'A little more magic.',usd:['$20–80','$30–100'],robux:['5,200–21,000','8,000–25,000'],features:['Small auras & emitter sequences','Some modelling if needed','Extra touchups']},{name:'Complex',sub:'Room to go all out.',usd:['$100+','$130+'],robux:['25,000+','33,000+'],features:['Big auras, cutscenes, sequences of effects, etc.','Modelling if needed','Extra touchups']}];
-let priceCategory='VFX',priceProcess='Normal',priceVersion=0;
-function showInfo(name){q('.info-content').hidden=false;q('.info-content h2').textContent=name;qa('[data-info]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.info===name));q('.info-content').classList.toggle('pricing-page',name==='Pricing');const body=q('.info-body');if(name!=='Pricing'){body.innerHTML=data.info[name];return;}
-body.innerHTML='<div class="price-switches"><div class="segmented" aria-label="Pricing category"><span class="segment-thumb"></span><button data-price-category="VFX">VFX</button><button data-price-category="Models">Models</button></div><div class="segmented process" aria-label="Creation process"><span class="segment-thumb"></span><button data-process="Normal">Normal</button><button data-process="Extra Revisions">Extra revisions</button></div></div><div class="plans-stage"><div class="plans"></div></div><ul class="scripting-note"><li>need <strong>scripted</strong> effects? can do! feel free to inquire!</li><li>you <strong>ONLY</strong> have to pay tax if you pay with robux (roblox tax). $USD payments are as stated.</li></ul><ul class="payment-note"><li>i accept <strong>Paypal/Venmo</strong> for $USD payments or robux <strong>AT THE DEV-EX EQUIVALENT</strong></li><li>10,000 robux = $38 USD.</li></ul>';
-const updateControls=()=>{qa('[data-price-category]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.priceCategory===priceCategory));qa('[data-process]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.process===priceProcess));qa('.segmented').forEach(group=>{const b=group.querySelector('[aria-pressed="true"]');const thumb=group.querySelector('.segment-thumb');thumb.style.width=b.offsetWidth+'px';thumb.style.transform='translateX('+(b.offsetLeft-4)+'px)';});};
-const draw=()=>{const extra=priceProcess!=='Normal';q('.plans').innerHTML=priceCategory==='Models'?'<div class="price-empty"><h3>Coming soon :)</h3><p>Model commissions will have their own prices here.</p></div>':tiers.map((t,i)=>'<section class="plan"><h3>'+t.name+'</h3><div class="plan-price">'+t.usd[extra?1:0]+'<small>USD</small></div><p class="robux-price">'+t.robux[extra?1:0]+' Robux <span>+ 30% tax</span></p><ul>'+t.features.map(f=>'<li>'+f+'</li>').join('')+'</ul><span class="plan-process">'+(extra?'Extra revisions':'Standard process')+'</span></section>').join('');};
-const change=async()=>{const version=++priceVersion;updateControls();const stage=q('.plans');stage.getAnimations().forEach(a=>a.cancel());await motion(stage,[{transform:'translateY(0)'},{transform:'translateY(3px)'}],{duration:90});if(version!==priceVersion||!q('.plans'))return;draw();qa('.plan,.price-empty').forEach((card,i)=>motion(card,[{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:190}));};
-qa('[data-price-category]').forEach(b=>b.onclick=()=>{if(priceCategory===b.dataset.priceCategory)return;priceCategory=b.dataset.priceCategory;change();});qa('[data-process]').forEach(b=>b.onclick=()=>{if(priceProcess===b.dataset.process)return;priceProcess=b.dataset.process;change();});draw();updateControls();qa('.price-switches button').forEach(b=>b.classList.add('cursor-interaction'));
-}
-
-qa('[data-info]').forEach(b=>b.onclick=()=>{showInfo(b.dataset.info);priceVersion++;motion(q('.info-content'),[{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:190});});
-buildCards();qa('button').forEach(b=>b.classList.add('cursor-interaction'));new ResizeObserver(()=>{paint();tabIndicator();qa('.segmented').forEach(group=>{const b=group.querySelector('[aria-pressed="true"]'),thumb=group.querySelector('.segment-thumb');if(b&&thumb){thumb.style.width=b.offsetWidth+'px';thumb.style.transform='translateX('+(b.offsetLeft-4)+'px)';}});if(!q('.detail').hidden)setSize(mode);}).observe(root);new ResizeObserver(paint).observe(gallery);new ResizeObserver(()=>{if(!q('.detail').hidden)setSize(mode);}).observe(q('.media-space'));announce();paint();tabIndicator();queueGrow();
-function applyDesign(){root.style.setProperty('--focus-grow',design.grow);qa('.watermarks').forEach(el=>el.hidden=!design.watermark);}
-applyDesign();
-root.addEventListener('contextmenu',e=>{if(e.target.closest('img,video,.creation,.media-frame'))e.preventDefault();});
-root.addEventListener('dragstart',e=>{if(e.target.closest('img,video,.creation,.media-frame'))e.preventDefault();});
-q('.actual-video').addEventListener('error',()=>{q('.actual-video').hidden=true;q('.coming-video').hidden=false;});
-
-// Local launcher scans the folders; static hosting uses the generated manifest.
-let mediaFingerprint=JSON.stringify(window.PORTFOLIO_MEDIA),checkingMedia=false;
-async function syncLocalMedia(){
- if(checkingMedia||document.hidden||drag||switching||!q('.detail').hidden)return;
- checkingMedia=true;
- try{
-  const response=await fetch('/__portfolio_media',{cache:'no-store'});
-  if(!response.ok)return;
-  const next=await response.json(),fingerprint=JSON.stringify(next);
-  if(fingerprint===mediaFingerprint)return;
-  const current=data.art[selected]?.image;
-  clearTimeout(wheelIdle);clearGrow();cancelAnimationFrame(frame);frame=0;velocity=0;
-  for(const key of Object.keys(collections))collections[key]=(next[key]||[]).map(x=>({...x,img:x.image}));
-  window.PORTFOLIO_MEDIA=next;mediaFingerprint=fingerprint;
-  data.art=collections[category];N=data.art.length;
-  const kept=data.art.findIndex(x=>x.image===current);
-  position=target=selected=kept>=0?kept:0;positions[category]=selected;
-  buildCards();ring.hidden=!N;q('.empty').hidden=!!N;q('.carousel-dots').hidden=!N;q('.gallery-bottom').hidden=!N;
-  announce();paint();tabIndicator();if(N)queueGrow();
- }catch(error){/* Keep the existing gallery if the local server is stopped. */}
- finally{checkingMedia=false;}
-}
-if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
- setInterval(syncLocalMedia,1500);window.addEventListener('focus',syncLocalMedia);
-}
-
-// One entrance per page load; inert blocks mouse and keyboard activation.
-root.inert=true;root.classList.add('is-starting');
-const entrance=[q('header'),q('.browse>.heading'),q('.category-bar'),q('.ring'),q('.carousel-dots'),q('.gallery-bottom'),q('.first-scroll-hint')];
-if(!reduced.matches)entrance.forEach((el,i)=>el.animate([{transform:'translateY('+ (i===0?-22:32)+'px)'},{transform:'translateY(0)'}],{duration:1000-i*40,delay:i*40,easing:'cubic-bezier(.16,.8,.2,1)',fill:'backwards'}));
-setTimeout(()=>{root.inert=false;root.classList.remove('is-starting');},1000);
-})();
-</script>
-<script src="scripts/climbing-vine.js"></script>
-<script src="scripts/hover-glow.js"></script>
-<script src="scripts/heading-reveal.js"></script>
+    <section class="games wrap" aria-labelledby="games-title">
+      <h2 id="games-title">games i've contributed to</h2>
+      <div class="shelf">
+        <a href="https://www.roblox.com/games/8549934015/REx-Reincarnated" target="_blank" rel="noopener">
+          <img src="assets/games/rex.png" width="512" height="512" alt="" loading="lazy">
+          <h3>rex: reincarnated <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#link"/></svg></h3>
+          <p>made a hefty amount of ores for the game</p>
+        </a>
+        <a href="https://www.roblox.com/games/9938675423/Oaklands" target="_blank" rel="noopener">
+          <img src="assets/games/oaklands.png" width="512" height="512" alt="" loading="lazy">
+          <h3>oaklands <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#link"/></svg></h3>
+          <p>made some models for the game that players can build with</p>
+        </a>
+        <a href="https://www.roblox.com/games/15532962292/Sols-RNG" target="_blank" rel="noopener">
+          <img src="assets/games/sols-rng.png" width="512" height="512" alt="" loading="lazy">
+          <h3>sol's rng <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#link"/></svg></h3>
+          <p>made a few auras for the game</p>
+        </a>
+        <a href="https://www.roblox.com/games/16754477424/GeoRNG" target="_blank" rel="noopener">
+          <img src="assets/games/geo-rng.png" width="512" height="512" alt="" loading="lazy">
+          <h3>geo rng <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#link"/></svg></h3>
+          <p>made a few auras and built some biomes for the game</p>
+        </a>
+        <a href="https://www.roblox.com/games/75270037454060/Block-Mayhem-X" target="_blank" rel="noopener">
+          <img src="assets/games/block-mayhem-x.png" width="512" height="512" alt="" loading="lazy">
+          <h3>block mayhem x <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#link"/></svg></h3>
+          <p>made a good amount of blocks for the game</p>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <h2>get in touch!</h2>
+    <p class="invitation">you can most easily reach me through discord. feel free to message me about anything! this can include but is not limited to questions about my commission procedure, prices, or other inquiries.</p>
+    <div class="contacts">
+      <button type="button" class="discord" aria-label="copy discord username johnmasterxx">
+        <span>discord <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+        <strong>@johnmasterxx</strong>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
+          <rect x="7" y="7" width="13" height="14" rx="2"/><path d="M4 16H3V3H15V4"/>
+        </svg>
+        <img src="assets/discord.png" loading="lazy" width="80" height="80" alt="">
+      </button>
+      <a href="https://www.roblox.com/users/137719231/profile" target="_blank" rel="noopener">
+        <span>roblox <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg></span>
+        <strong>@johnthetrxhard</strong>
+        <svg aria-hidden="true" viewBox="0 0 16 16"><use href="#link"/></svg>
+        <img src="assets/john.webp" loading="lazy" width="80" height="80" alt="">
+      </a>
+    </div>
+    <p class="status" role="status"></p>
+    <picture class="footer-duck">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/duck/turn1.webp">
+      <img src="assets/duck/spin.webp" alt="" width="168" height="126" loading="lazy">
+    </picture>
+  </footer>
 </body>
 </html>

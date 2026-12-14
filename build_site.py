@@ -1,25 +1,83 @@
-"""Build only the public website; original model files and local helpers stay out."""
-from pathlib import Path
+"""Build the static Pages site without publishing source files or local tools."""
+import json
 import shutil
-from portfolio_server import ROOT, refresh
-refresh()
-out = ROOT / '_site'
-if out.exists(): shutil.rmtree(out)
-out.mkdir()
-for name in ['index.html', 'portfolio-media.js', 'pagebg.png', 'CNAME']:
-    source = ROOT / name
-    if source.is_file(): shutil.copy2(source, out / name)
-allowed = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.mp4', '.webm', '.mov', '.m4v'}
-for name in ['Commission-Info', 'VFX-Photos', 'VFX-Videos', 'Modelling-Photos', 'Modelling-Videos', 'Misc-Photos', 'Misc-Videos', 'Videos', 'Turntables/car-v2']:
-    source = ROOT / name
-    if source.is_dir():
-        for item in source.rglob('*'):
-            if item.is_file() and item.suffix.lower() in allowed and not item.name.startswith('.'):
-                dest = out / item.relative_to(ROOT)
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(item, dest)
-(out / 'scripts').mkdir()
-for name in ['hover-glow.js', 'heading-reveal.js', 'model-turntable.js', 'climbing-vine.js']:
-    shutil.copy2(ROOT / 'scripts' / name, out / 'scripts' / name)
-(out / '.nojekyll').touch()
-print('Public site built: media and browser scripts only; no original 3D model files.')
+from pathlib import Path
+from urllib.parse import unquote
+
+from portfolio_server import FOLDERS, IMAGES, ROOT, VIDEOS, media_list
+
+OUT = ROOT / "_site"
+APP_FILES = (
+    "index.html", "site.css", "landing.css", "gallery.css",
+    "mallard.js", "landing.js", "turntable.js", "gallery.js", "contact.js",
+)
+FONT_FILES = {".ttf", ".otf", ".woff", ".woff2"}
+LICENSES = {"Fraunces.txt", "JosefinSans.txt", "OFL.txt", "LICENSE.txt"}
+MEDIA = IMAGES | VIDEOS
+
+
+def publish(relative):
+    source = ROOT / relative
+    if source.resolve() != source or not source.is_relative_to(ROOT):
+        raise ValueError(f"Expected a local file: {relative}")
+    target = OUT / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+
+
+def copy_assets():
+    for path in (ROOT / "assets").rglob("*"):
+        relative = path.relative_to(ROOT)
+        if not path.is_file() or any(part.startswith(".") for part in relative.parts):
+            continue
+        font = relative.parent == Path("assets/fonts") and (
+            path.suffix.lower() in FONT_FILES or path.name in LICENSES
+        )
+        if path.suffix.lower() in MEDIA or font:
+            publish(relative)
+
+
+def build_artwork():
+    # Folder names and order files drive the galleries. Match each title to its
+    # optimized image, featured stars and optional turntable in the static app.
+    source = (ROOT / "artwork.js").read_text(encoding="utf-8")
+    artwork = json.loads(source.split("const artwork =", 1)[1].strip().removesuffix(";"))
+    scanned = media_list()
+    for category, key in (("VFX", "vfx"), ("Models", "modeling")):
+        if not (ROOT / FOLDERS[category][0]).is_dir():
+            continue
+        known = {item["title"].casefold(): item for item in artwork[key]}
+        projects = []
+        for media in scanned[category]:
+            if Path(unquote(media["image"])).name.startswith("."):
+                continue
+            name = media["name"]
+            item = known.get(name.casefold(), {"title": name}).copy()
+            if "image" not in item or not (OUT / unquote(item["image"])).is_file():
+                item["image"] = media["image"]
+                publish(unquote(media["image"]))
+            if media["video"] and not Path(unquote(media["video"])).name.startswith("."):
+                item["video"] = media["video"]
+                publish(unquote(media["video"]))
+            projects.append(item)
+        artwork[key] = projects
+
+    data = json.dumps(artwork, ensure_ascii=False, indent=2)
+    (OUT / "artwork.js").write_text(f"const artwork = {data};\n", encoding="utf-8")
+
+
+def build():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    for name in APP_FILES:
+        publish(name)
+    if (ROOT / "CNAME").is_file():
+        publish("CNAME")
+    copy_assets()
+    build_artwork()
+    (OUT / ".nojekyll").touch()
+
+
+if __name__ == "__main__":
+    build()

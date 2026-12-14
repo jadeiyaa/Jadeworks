@@ -1,0 +1,99 @@
+.work {
+  --card: clamp(13rem, min(26vw, 44.5svh), 25rem);
+  overflow: clip; text-align: center; padding-top: clamp(1.75rem, 4.3svh, 6rem);
+}
+.work h2 { font-size: clamp(3rem, min(6vw, 8.8svh), 6rem) }
+.gallery { margin-top: clamp(1.75rem, 4.25svh, 5rem) }
+.gallery + .gallery { margin-top: clamp(2.25rem, 5vw, 4.5rem) }
+.gallery h3 {
+  display: flex; align-items: center; gap: 1.5rem; width: min(86%, 78rem); margin: 0 auto;
+  font: 400 clamp(1.3rem, 2vw, 1.82rem)/1 var(--sans); letter-spacing: 0; color: var(--mint);
+}
+.gallery h3::before, .gallery h3::after { content: ""; flex: 1; border-top: var(--rule) }
+.carousel {
+  display: grid; place-items: center; perspective: 1450px;
+  margin-block: clamp(1.5rem, 3.8svh, 3.8rem) clamp(1.25rem, 3.2svh, 2.7rem);
+  isolation: isolate;
+}
+.card {
+  position: relative; grid-area: 1/1; width: var(--card); aspect-ratio: 4/5;
+  transition: transform .55s cubic-bezier(.22,.72,.23,1), opacity .38s, filter .4s;
+  transform: translateX(var(--x)) rotateY(var(--yaw)) scale(var(--scale));
+  background: #0c1310; cursor: zoom-in; box-shadow: 0 12px 34px #0006;
+}
+.card::after { content: ""; position: absolute; inset: 0; border: var(--rule); pointer-events: none }
+.card img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0 }
+.card[data-seat="0"] { --x: 0%; --scale: 1; --yaw: 0deg; z-index: 3 }
+.card[data-seat="-1"] { --x: -97%; --scale: .81; --yaw: 18deg; z-index: 2 }
+.card[data-seat="1"] { --x: 97%; --scale: .81; --yaw: -18deg; z-index: 2 }
+.card[data-seat="-2"] { --x: -159%; --scale: .63; --yaw: 32deg; z-index: 1 }
+.card[data-seat="2"] { --x: 159%; --scale: .63; --yaw: -32deg; z-index: 1 }
+.card[data-seat="-3"], .card[data-seat="3"] {
+  --x: 194%; --scale: .48; --yaw: -42deg;
+  opacity: 0; pointer-events: none;
+}
+.card[data-seat="-3"] { --x: -194%; --yaw: 42deg }
+.card:not([data-seat="0"]) { filter: brightness(.56) saturate(.88) }
+.card:is(:hover,:focus-visible) { filter: brightness(1.07) }
+.card svg {
+  position: absolute; width: clamp(14px, 1.5vw, 23px); fill: #daefdf;
+  transform: translate(-50%, -50%) scale(.48);
+  transition: transform .62s cubic-bezier(.22,1.5,.36,1);
+}
+.card svg:nth-of-type(odd) { left: 0 }
+.card svg:nth-of-type(even) { left: 100% }
+.card svg:nth-of-type(-n+2) { top: 0 }
+.card svg:nth-of-type(n+3) { top: 100% }
+.card[data-seat="0"] svg { transform: translate(-50%, -50%) scale(1) }
+.card[data-seat="0"]:hover svg { transform: translate(-50%, -50%) scale(1.23) rotate(90deg) }
+
+/* Two models share a stage without a duplicate slide. */
+.pair .card { aspect-ratio: 1 }
+.pair .card:first-child[data-seat="0"] { --x: -36% }
+.pair .card:last-child[data-seat="0"] { --x: 36% }
+.pair .card[data-seat="1"] { --x: 65% }
+.pair .card[data-seat="-1"] { --x: -65% }
+.caption h4 { font-size: clamp(1.9rem, min(3vw, 5svh), 2.75rem); letter-spacing: -.03em }
+.controls { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: .45rem }
+.counter { min-width: 5rem; font-size: 1.07rem; margin-top: .22em; color: var(--mint); font-variant-numeric: tabular-nums }
+.controls button, dialog header button { width: 50px; height: 48px; display: grid; place-items: center }
+.controls svg { width: 32px; transition: translate .18s ease }
+.prev svg { rotate: 180deg }
+.prev:hover svg { translate: -4px }
+.next:hover svg { translate: 4px }
+
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: fit-content; max-width: 94vw; max-height: 96svh; padding: 0; overflow: auto;
+  border: none; background: transparent; color: var(--linen);
+}
+dialog::backdrop { background: #030905f5; transition: background-color .26s ease }
+dialog.closing::backdrop { background: transparent }
+@starting-style { dialog[open]::backdrop { background: transparent } }
+@media (prefers-reduced-motion: reduce) { dialog::backdrop { transition: none } }
+.card.enlarged img { visibility: hidden }
+dialog.zooming { overflow: visible }
+dialog :is(header, .watch, .rotation) { transition: opacity .16s ease }
+dialog.zooming :is(header, .watch, .rotation) { opacity: 0 }
+dialog header { display: flex; align-items: center; justify-content: space-between; padding: 0 0 .5rem }
+dialog h3 { font-size: 1.8rem; letter-spacing: -.035em }
+dialog header svg { width: 24px }
+dialog .detail, dialog video {
+  max-width: min(92vw, 69rem); max-height: 77svh; width: auto; height: auto; margin: auto; object-fit: contain;
+}
+dialog video { width: min(90vw, 60rem) }
+dialog .watch { display: block; margin: 1rem auto; color: var(--mint) }
+.turntable { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; cursor: grab }
+.turntable:active { cursor: grabbing }
+.rotation label { display: flex; gap: 1rem; align-items: center; justify-content: center; padding-top: .5rem }
+.rotation input { accent-color: var(--mint); width: min(45vw, 16rem); min-height: 44px; cursor: pointer }
+@media (max-width: 800px) {
+  .work { --card: min(61vw, 45.5svh) }
+  .pair { --card: 49vw }
+  .carousel:not(.pair) .card[data-seat="1"] { --x: 85% }
+  .carousel:not(.pair) .card[data-seat="-1"] { --x: -85% }
+}
+@media (max-height: 480px) {
+  .work { --card: min(30.5vw, 49svh) }
+  dialog .detail { max-height: 62svh }
+}
