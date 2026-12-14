@@ -104,8 +104,8 @@ window.PORTFOLIO_MEDIA = {
   ],
   "Models": [
     {
-      "name": "Car",
-      "image": "Modelling-Photos/Car.png",
+      "name": "Civic Type R",
+      "image": "Modelling-Photos/Civic%20Type%20R.png",
       "video": ""
     },
     {

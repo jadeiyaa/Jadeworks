@@ -12,23 +12,25 @@
     motion.cancel();
     motion = undefined;
     dialog.classList.remove('zooming');
-    if (dialog.classList.contains('closing')) {
+    settle(dialog.classList.contains('closing'));
+  }
+
+  function settle(closing) {
+    if (closing) {
       origin.classList.remove('enlarged');
       dialog.close();
+    } else {
+      dialog.classList.add('ready');
     }
   }
 
   function zoom(closing) {
     if (reduced.matches || !detail.animate || !detail.naturalWidth || detail.hidden) {
-      if (closing) dialog.close();
-      return;
+      return settle(closing);
     }
     const card = origin.getBoundingClientRect();
     const full = detail.getBoundingClientRect();
-    if (!full.width || !full.height) {
-      if (closing) dialog.close();
-      return;
-    }
+    if (!full.width || !full.height) return settle(closing);
 
     // Match the thumbnail's cover crop while scaling both axes equally.
     const scale = Math.max(card.width / full.width, card.height / full.height);
@@ -54,7 +56,7 @@
   function closeArtwork() {
     if (!dialog.open || dialog.classList.contains('closing')) return;
     dialog.classList.add('closing');
-    detail.onload = null;
+    detail.onload = detail.onerror = null;
     if (motion) motion.reverse();
     else zoom(true);
   }
@@ -73,8 +75,8 @@
     }
     dialog.showModal();
     if (detail.complete) zoom(false);
-    else detail.onload = () => {
-      detail.onload = null;
+    else detail.onload = detail.onerror = () => {
+      detail.onload = detail.onerror = null;
       zoom(false);
     };
   }
@@ -99,10 +101,10 @@
   });
   function resetViewer() {
     if (dialog.open || !origin) return;
-    detail.onload = null;
+    detail.onload = detail.onerror = null;
     motion?.cancel();
     motion = undefined;
-    dialog.classList.remove('zooming', 'closing');
+    dialog.classList.remove('zooming', 'closing', 'ready');
     origin.classList.remove('enlarged');
     origin = undefined;
     unmount?.();

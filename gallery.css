@@ -73,8 +73,9 @@ dialog.closing::backdrop { background: transparent }
 @media (prefers-reduced-motion: reduce) { dialog::backdrop { transition: none } }
 .card.enlarged img { visibility: hidden }
 dialog.zooming { overflow: visible }
-dialog :is(header, .watch, .rotation) { transition: opacity .16s ease }
-dialog.zooming :is(header, .watch, .rotation) { opacity: 0 }
+/* showModal can paint before the image has loaded or the zoom has started. */
+dialog :is(header, .watch, .rotation) { opacity: 0; transition: opacity .16s ease }
+dialog.ready:not(.closing) :is(header, .watch, .rotation) { opacity: 1 }
 dialog header { display: flex; align-items: center; justify-content: space-between; padding: 0 0 .5rem }
 dialog h3 { font-size: 1.8rem; letter-spacing: -.035em }
 /* Keep the focus indicator inside the viewer's clipped top-right edge. */

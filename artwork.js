@@ -89,7 +89,7 @@ const artwork = {
   ],
   "modeling": [
     {
-      "title": "Car",
+      "title": "Civic Type R",
       "image": "assets/gallery/car.webp",
       "frames": [
         "assets/turntable/01.webp",
