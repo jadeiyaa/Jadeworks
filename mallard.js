@@ -24,10 +24,12 @@ function createMallard(button, surface) {
   let last, animation, angle = 1;
 
   function measure() {
-    const position = limit ? x / limit : 0;
+    // Preserve the visible fraction of the duck if the screen resizes mid-entry.
+    const entering = x === undefined || x < 0;
+    const position = x === undefined ? -1 : x / (entering ? width : limit);
     width = button.offsetWidth;
     limit = Math.max(1, floor.clientWidth - width);
-    x = position * limit;
+    x = position * (entering ? width : limit);
     stride = Math.min(width * .83, limit / 4.7);
   }
 
@@ -40,12 +42,12 @@ function createMallard(button, surface) {
   function tick(now) {
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
-    time += dt;
-    // Let the duck fade in at the left edge before its first step.
-    if (time < .7) {
+    // Keep the first step offscreen until the sprite is ready.
+    if (x < 0 && !body.naturalWidth) {
       animation = requestAnimationFrame(tick);
       return;
     }
+    time += dt;
     // Save the long hop for the arrow at the center of the page.
     const toArrow = (limit / 2 - x) * direction;
     if (toArrow > 0 && toArrow <= width * .88) jump(true);
@@ -104,7 +106,9 @@ function createMallard(button, surface) {
       }
     }
 
-    if (turn === null) {
+    if (x < 0) {
+      x += speed * dt;
+    } else if (turn === null) {
       x = Math.max(0, Math.min(limit, x + direction * speed * dt));
     }
     if (angle !== yaw && sprites[yaw].naturalWidth) {
@@ -131,7 +135,7 @@ function createMallard(button, surface) {
   function hide(burst) {
     if (button.hidden) return;
     cancelAnimationFrame(animation);
-    if (burst) scatterFeathers(body.getBoundingClientRect(), surface, width);
+    if (burst && x > -width) scatterFeathers(body.getBoundingClientRect(), surface, width);
     button.hidden = true;
     hop = turn = null;
     nextHop = time + waitForHop();
