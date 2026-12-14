@@ -1,4 +1,5 @@
 """Build the static Pages site without publishing source files or local tools."""
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -66,6 +67,20 @@ def build_artwork():
     (OUT / "artwork.js").write_text(f"const artwork = {data};\n", encoding="utf-8")
 
 
+def version_page_assets():
+    """Request a fresh copy when a linked file changes on GitHub Pages."""
+    page = OUT / "index.html"
+    html = page.read_text(encoding="utf-8")
+    for path in OUT.rglob("*"):
+        if not path.is_file() or path == page:
+            continue
+        name = path.relative_to(OUT).as_posix()
+        if f'="{name}"' in html:
+            version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+            html = html.replace(f'="{name}"', f'="{name}?v={version}"')
+    page.write_text(html, encoding="utf-8")
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -76,6 +91,7 @@ def build():
         publish("CNAME")
     copy_assets()
     build_artwork()
+    version_page_assets()
     (OUT / ".nojekyll").touch()
 
 
