@@ -10,7 +10,7 @@ from portfolio_server import FOLDERS, IMAGES, ROOT, VIDEOS, media_list
 OUT = ROOT / "_site"
 APP_FILES = (
     "index.html", "site.css", "landing.css", "gallery.css",
-    "mallard.js", "landing.js", "turntable.js", "gallery.js", "contact.js",
+    "images.js", "mallard.js", "landing.js", "turntable.js", "gallery.js", "contact.js",
 )
 FONT_FILES = {".ttf", ".otf", ".woff", ".woff2"}
 LICENSES = {"Fraunces.txt", "JosefinSans.txt", "OFL.txt", "LICENSE.txt"}

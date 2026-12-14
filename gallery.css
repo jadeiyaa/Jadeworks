@@ -86,12 +86,13 @@ dialog header button:focus-visible {
   background: rgb(255 255 255 / 14%);
 }
 dialog header svg { width: 24px }
+dialog picture { width: fit-content; margin: auto }
 dialog .detail, dialog video {
   max-width: min(92vw, 69rem); max-height: 77svh; width: auto; height: auto; margin: auto; object-fit: contain;
 }
 dialog video { width: min(90vw, 60rem) }
 dialog .watch { display: block; margin: 1rem auto; color: var(--mint) }
-.turntable { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-drag: none; cursor: grab }
+.turntable { touch-action: pan-y pinch-zoom; cursor: grab }
 .turntable:active { cursor: grabbing }
 .rotation label { display: flex; gap: 1rem; align-items: center; justify-content: center; padding-top: .5rem }
 .rotation input { accent-color: var(--mint); width: min(45vw, 16rem); min-height: 44px; cursor: pointer }

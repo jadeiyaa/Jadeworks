@@ -4,6 +4,7 @@ function mountTurntable(image, controls, frames) {
   activeTurntables.get(image)?.();
   if (frames.length < 2) return () => {};
 
+  const surface = image.closest('picture');
   const events = new AbortController();
   const options = { signal: events.signal };
   const label = document.createElement('label');
@@ -29,12 +30,12 @@ function mountTurntable(image, controls, frames) {
 
   function start(event) {
     if (drag || !event.isPrimary || event.button !== 0) return;
-    image.setPointerCapture(event.pointerId);
+    surface.setPointerCapture(event.pointerId);
     drag = {
       id: event.pointerId,
       x: event.clientX,
       frame,
-      width: Math.max(160, image.getBoundingClientRect().width)
+      width: Math.max(160, surface.getBoundingClientRect().width)
     };
   }
 
@@ -51,20 +52,19 @@ function mountTurntable(image, controls, frames) {
   function cleanup() {
     if (events.signal.aborted) return;
     events.abort();
-    if (drag && image.hasPointerCapture(drag.id)) image.releasePointerCapture(drag.id);
+    if (drag && surface.hasPointerCapture(drag.id)) surface.releasePointerCapture(drag.id);
     drag = null;
-    image.classList.remove('turntable');
+    surface.classList.remove('turntable');
     label.remove();
     activeTurntables.delete(image);
   }
 
-  image.classList.add('turntable');
-  image.addEventListener('dragstart', event => event.preventDefault(), options);
-  image.addEventListener('pointerdown', start, options);
-  image.addEventListener('pointermove', move, options);
-  image.addEventListener('pointerup', end, options);
-  image.addEventListener('pointercancel', end, options);
-  image.addEventListener('lostpointercapture', end, options);
+  surface.classList.add('turntable');
+  surface.addEventListener('pointerdown', start, options);
+  surface.addEventListener('pointermove', move, options);
+  surface.addEventListener('pointerup', end, options);
+  surface.addEventListener('pointercancel', end, options);
+  surface.addEventListener('lostpointercapture', end, options);
   slider.addEventListener('input', () => show(slider.valueAsNumber), options);
   slider.addEventListener('keydown', event => {
     if (event.key.startsWith('Arrow')) event.stopPropagation();

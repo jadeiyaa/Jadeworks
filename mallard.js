@@ -10,6 +10,7 @@ function createMallard(button, surface) {
     image.src = url;
     return image;
   });
+  const sprite = button.querySelector('picture');
   const body = button.querySelector('img');
   const floor = button.parentElement;
   let x, limit, width, stride;
@@ -117,7 +118,7 @@ function createMallard(button, surface) {
     }
     button.style.transform = 'translateX(' + x + 'px)';
     button.style.setProperty('--shadow', 1 - lift / width * .53);
-    body.style.transform = 'translateY(' + (-lift) + 'px) scaleX(' + facing + ') rotate(' +
+    sprite.style.transform = 'translateY(' + (-lift) + 'px) scaleX(' + facing + ') rotate(' +
       tilt + 'deg) scale(' + (1 + squash * .72) + ',' + (1 - squash) + ')';
     animation = requestAnimationFrame(tick);
   }
