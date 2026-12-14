@@ -35,7 +35,9 @@
     if (!leftTitle && p === 0) duck.show();
     if (!leftTitle && p > 0) {
       leftTitle = true;
-      duck.hide(previous === 0);
+      // A collapsing mobile toolbar can reset previous on the first scroll.
+      // hide() already skips the burst if the duck hasn't appeared.
+      duck.hide(true);
     }
     previous = p;
     const exit = clamp(p / .55);

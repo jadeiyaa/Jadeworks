@@ -187,3 +187,50 @@ function scatterFeathers(origin, surface, size) {
   });
   Promise.allSettled(animations).then(() => cloud.remove());
 }
+
+// The footer uses the original 60 angles, one full turn every 1.75 seconds.
+(() => {
+  const button = document.querySelector('.footer-duck');
+  const image = button.querySelector('img');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let animation, frame;
+  let boostStart = null;
+
+  function spin(now) {
+    let turns = now / 1750;
+    if (boostStart !== null) {
+      // Add one turn with zero extra speed at both ends. The idle loop never restarts.
+      const t = Math.max(0, Math.min(1, (now - boostStart) / 720));
+      turns += t * t * (3 - 2 * t);
+      if (t === 1) boostStart = null;
+    }
+
+    const next = Math.floor(turns * 60) % 60;
+    if (frame !== next) {
+      frame = next;
+      const column = frame % 10;
+      const row = Math.floor(frame / 10);
+      image.style.transform = `translate(${-column * 10}%, ${-row * 100 / 6}%)`;
+    }
+    animation = requestAnimationFrame(spin);
+  }
+
+  function update() {
+    cancelAnimationFrame(animation);
+    button.disabled = reduced.matches;
+    if (visible && !reduced.matches) {
+      animation = requestAnimationFrame(spin);
+    } else {
+      boostStart = frame = null;
+      image.style.transform = '';
+    }
+  }
+
+  button.addEventListener('click', () => { boostStart ??= performance.now(); });
+  reduced.addEventListener('change', update);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(button);
+})();
