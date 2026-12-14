@@ -12,7 +12,7 @@ function createMallard(button, surface) {
   });
   const body = button.querySelector('img');
   const floor = button.parentElement;
-  let x, limit, width, stride, inset;
+  let x, limit, width, stride;
   let direction = 1;
   let time = 0;
   let turn = null;
@@ -24,10 +24,9 @@ function createMallard(button, surface) {
   let last, animation, angle = 1;
 
   function measure() {
-    const position = limit ? x / limit : .14;
+    const position = limit ? x / limit : 0;
     width = button.offsetWidth;
-    inset = Math.min(36, width * .35);
-    limit = Math.max(1, floor.clientWidth - width - 2 * inset);
+    limit = Math.max(1, floor.clientWidth - width);
     x = position * limit;
     stride = Math.min(width * .83, limit / 4.7);
   }
@@ -42,6 +41,11 @@ function createMallard(button, surface) {
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     time += dt;
+    // Let the duck fade in at the left edge before its first step.
+    if (time < .7) {
+      animation = requestAnimationFrame(tick);
+      return;
+    }
     // Save the long hop for the arrow at the center of the page.
     const toArrow = (limit / 2 - x) * direction;
     if (toArrow > 0 && toArrow <= width * .88) jump(true);
@@ -107,7 +111,7 @@ function createMallard(button, surface) {
       body.src = sprites[yaw].src;
       angle = yaw;
     }
-    button.style.transform = 'translateX(' + (inset + x) + 'px)';
+    button.style.transform = 'translateX(' + x + 'px)';
     button.style.setProperty('--shadow', 1 - lift / width * .53);
     body.style.transform = 'translateY(' + (-lift) + 'px) scaleX(' + facing + ') rotate(' +
       tilt + 'deg) scale(' + (1 + squash * .72) + ',' + (1 - squash) + ')';
